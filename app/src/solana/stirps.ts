@@ -415,6 +415,29 @@ export async function fetchCommitRecord(o: RpcOptions, launch: string, sgtMint: 
   return decodeCommitRecord(b64(a.data[0]))
 }
 
+/**
+ * Checks whether a CommitRecord exists on chain for `(launch, sgtMint)` and
+ * fetches the confirming transaction signature for that PDA. Used to recover
+ * cleanly when a mobile wallet broadcasts a commit but drops the MWA callback.
+ */
+export async function fetchLandedCommit(
+  o: RpcOptions,
+  launch: string,
+  sgtMint: string,
+): Promise<{ record: CommitRecord; signature: string | null } | null> {
+  const programId = o.programId ?? DEFAULT_PROGRAM_ID
+  const { address: pdaAddr } = await findCommitRecordPda(launch, sgtMint, programId)
+  const a = await accountInfo(o, pdaAddr)
+  if (!a || a.owner !== programId) return null
+  const record = decodeCommitRecord(b64(a.data[0]))
+  const sigs = await rpc<{ signature: string; err: unknown }[]>(o, 'getSignaturesForAddress', [
+    pdaAddr,
+    { limit: 3, commitment: 'confirmed' },
+  ]).catch(() => [])
+  const ok = sigs.find((s) => s.err == null)
+  return { record, signature: ok?.signature ?? null }
+}
+
 export async function fetchMintMeta(o: RpcOptions, mint: string): Promise<MintMeta | null> {
   const a = await accountInfo(o, mint)
   if (!a) return null

@@ -85,8 +85,8 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 
 | APK | Best for | Size | SHA-256 |
 |---|---|---|---|
-| `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,286,222 bytes (44.1 MiB) | `97a969a07d60d8ec134b6d8c2eeee251f20762a49d8d4965dd202e4c7f8efe6f` |
-| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,878,165 bytes (45.7 MiB) | `6d63b19efa939206dfebd2dafc0b7600db4ed91441f5571c0cd3b75be0dba0e5` |
+| `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,289,918 bytes (44.1 MiB) | `e655c0fa4ef6b384b84a5d604a0f25aa6f479601b48d815d506cb6e4c693004a` |
+| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,881,861 bytes (45.7 MiB) | `478d7e67516a743bf3526cb7ba7215a58fc95cf08648205c90238743d017bcec` |
 
 - **Download:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0) (direct APK downloads: [`stirps-arm64-v8a.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-arm64-v8a.apk) · [`stirps-x86_64.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-x86_64.apk)).
 - **Verification:** Both APKs pass `apksigner verify` (v2 scheme), enforce HTTPS-only transport, include the native Android countdown widget, and scan **CLEAN** across all 1,303 internal files for every server secret.
@@ -94,18 +94,20 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 ### Quick Walkthrough
 
 1. **Install:** Open `stirps-arm64-v8a.apk` on your Android/Seeker phone (or drag `stirps-x86_64.apk` onto an x86_64 Android emulator).
-2. **Wallet setup (Devnet):** On a non-Seeker phone, install **Phantom** or **Solflare** and switch to **Solana Devnet** *(in Phantom: Settings -> Developer Settings -> Testnet Mode -> Devnet)*.
+2. **Wallet setup (Devnet):** On a non-Seeker phone, install **Solflare** or **Phantom** and switch it to **Solana Devnet**:
+   - **Solflare:** Settings -> General -> Network -> **Devnet**. On your first transaction, Solflare may show an *"Unknown site"* prompt for `github.com/darkfallX/Stirps`; tap **"I trust this site"** to continue.
+   - **Phantom:** Settings -> Developer Settings -> Testnet Mode -> **Devnet**.
 3. **Choose your mode:**
    - **Seeker owner:** Tap **Profile -> Connect wallet**. Stirps reads your real mainnet Seeker Genesis Token and shows **`Seeker #N`** (plus your `.skr` Seeker ID if set).
    - **Judge without a Seeker:** Tap **Profile -> Judge pass** and enter any of the verified devnet codes below (a clear `"Judge pass · devnet · not a Seeker"` banner stays visible so devnet testing is always unmistakable):
 
      | Devnet judge codes | |
      |---|---|
-     | `judge-StirpsDemo01` | `judge-StirpsDemo06` |
-     | `judge-StirpsDemo02` | `judge-StirpsDemo07` |
-     | `judge-StirpsDemo03` | `judge-StirpsDemo08` |
-     | `judge-StirpsDemo04` | `judge-StirpsDemo09` |
-     | `judge-StirpsDemo05` | `judge-StirpsDemo10` |
+     | `judge-StirpsDemo01` | `judge-StirpsDemo07` |
+     | `judge-StirpsDemo02` | `judge-StirpsDemo08` |
+     | `judge-StirpsDemo03` | `judge-StirpsDemo09` |
+     | `judge-StirpsDemo04` | `judge-StirpsDemo10` |
+     | `judge-StirpsDemo05` | `judge-StirpsDemo12` |
 
      *Devnet only. Never works on mainnet. Each code acts as one phone per launch.*
    - **Watch mode:** Browse every launch, the Sniper Board, and live coin/pool pages without connecting a wallet.

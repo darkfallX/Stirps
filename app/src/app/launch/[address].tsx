@@ -377,13 +377,17 @@ function TxResult({
             />
           </>
         ) : null}
-        <SignatureRow signature={r.signature} />
-        <Button
-          label="Open on Solana Explorer"
-          variant="outline"
-          onPress={() => void Linking.openURL(r.explorerUrl)}
-          style={{ marginTop: space.sm }}
-        />
+        {r.signature ? (
+          <>
+            <SignatureRow signature={r.signature} />
+            <Button
+              label="Open on Solana Explorer"
+              variant="outline"
+              onPress={() => void Linking.openURL(r.explorerUrl)}
+              style={{ marginTop: space.sm }}
+            />
+          </>
+        ) : null}
         <Button label="Done" variant="ghost" onPress={onDismiss} style={{ marginTop: space.xs }} />
       </Card>
     )

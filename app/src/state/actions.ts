@@ -17,7 +17,7 @@ import {
   type SendWallet,
 } from '../solana/send'
 import { depositForLevel, levelAmount } from '../solana/split'
-import type { Launch } from '../solana/stirps'
+import { fetchCommitRecord, fetchLandedCommit, type Launch } from '../solana/stirps'
 import {
   buildClaimCreatorProceedsIx,
   buildClaimExcessRefundIx,
@@ -184,15 +184,34 @@ export function useLaunchActions(launchAddress: string, launch: Launch, commitMi
           level,
           pass,
         })
-        const { signature } = await send(w, step, ixs, submit)
-        return {
-          signature,
-          commit: {
-            level,
-            coins: levelAmount(launch.perPhoneCap, level),
-            depositLamports: depositForLevel(launch.perPhoneCap, level, launch.priceNum, launch.priceDen),
-            passKind: pass.kind,
-          },
+        const commitSummary = {
+          level,
+          coins: levelAmount(launch.perPhoneCap, level),
+          depositLamports: depositForLevel(launch.perPhoneCap, level, launch.priceNum, launch.priceDen),
+          passKind: pass.kind,
+        }
+        const rpcOpts = { rpcUrl: ENV_SOLANA_RPC, programId: PROGRAM_ID }
+        const hadCommit =
+          submit === 'wallet' ? !!(await fetchCommitRecord(rpcOpts, launchAddress, pass.mint).catch(() => null)) : true
+        try {
+          const { signature } = await send(w, step, ixs, submit)
+          return { signature, commit: commitSummary }
+        } catch (e) {
+          // Some mobile wallets (notably Solflare) occasionally broadcast the
+          // signed commit and drop the MWA callback on return, causing MWA to
+          // report a cancellation or socket error. Check the chain before
+          // claiming the commit was cancelled.
+          if (submit === 'wallet' && !hadCommit && !explainError(e, 'commit').onChain) {
+            step('confirming')
+            for (const waitMs of [0, 1000, 2000]) {
+              if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs))
+              const landed = await fetchLandedCommit(rpcOpts, launchAddress, pass.mint).catch(() => null)
+              if (landed && landed.record.buyer === w.address) {
+                return { signature: landed.signature ?? '', commit: commitSummary }
+              }
+            }
+          }
+          throw e
         }
       }),
     [run, send, api, signText, mode, seeker, judgeCode, launchAddress, launch],
