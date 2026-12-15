@@ -13,6 +13,7 @@ import {
   buildClaimIx,
   buildCloseCommitIx,
   buildCloseWindowIx,
+  buildFailStuckLaunchIx,
   buildCommitWithPassIxs,
   buildComputeUnitLimitIx,
   buildEd25519VerifyIx,
@@ -153,6 +154,12 @@ test('ed25519 rejects wrong key or signature length', () => {
   assert.throws(() =>
     buildEd25519VerifyIx({ pubkey: new Uint8Array(32), signature: new Uint8Array(63), message: new Uint8Array(1) }),
   )
+})
+
+test('fail_stuck_launch byte for byte', () => {
+  const i = buildFailStuckLaunchIx({ programId: P, launch: a.launch })
+  assert.deepEqual(flatApp(i), flatLib(L.ixFailStuckLaunch(a.launch)))
+  matchesIdl('fail_stuck_launch', i)
 })
 
 test('close_window byte for byte', () => {

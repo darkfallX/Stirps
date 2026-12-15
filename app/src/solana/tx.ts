@@ -43,6 +43,7 @@ export const OPEN_POOL_CU_LIMIT = 400_000
 export const IX_DISCRIMINATOR = {
   commit_with_pass: [130, 28, 52, 125, 254, 158, 140, 91],
   close_window: [254, 46, 169, 88, 40, 214, 216, 17],
+  fail_stuck_launch: [18, 229, 73, 104, 171, 151, 80, 144],
   open_pool: [96, 215, 110, 61, 1, 246, 205, 228],
   claim_excess_refund: [165, 252, 158, 194, 1, 214, 52, 132],
   claim: [62, 198, 214, 193, 213, 159, 108, 210],
@@ -222,6 +223,15 @@ export async function buildCommitWithPassIxs({
 
 export function buildCloseWindowIx({ programId, launch }: { programId: string; launch: string }): Instruction {
   return ix(programId, [W(launch)], Uint8Array.from(IX_DISCRIMINATOR.close_window))
+}
+
+/**
+ * Permissionless escape hatch: a Closed launch whose pool was never opened
+ * within 3 days of window_end becomes Failed, so every buyer can refund.
+ * Only the launch account; whoever sends it just pays the fee.
+ */
+export function buildFailStuckLaunchIx({ programId, launch }: { programId: string; launch: string }): Instruction {
+  return ix(programId, [W(launch)], Uint8Array.from(IX_DISCRIMINATOR.fail_stuck_launch))
 }
 
 async function raydiumPdas(poolState: string, coinMint: string) {

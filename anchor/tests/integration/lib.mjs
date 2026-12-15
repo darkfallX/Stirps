@@ -388,6 +388,8 @@ export const ixCommitWithPass = (buyer, launch, solVault, mint, level, expiry, i
     Buffer.concat([sx('commit_with_pass'), u8(level), Buffer.from(pk(mint)), i64(expiry), u8(isJudge ? 1 : 0)]),
   )
 export const ixCloseWindow = (launch) => ix(STIRPS, [W(launch)], sx('close_window'))
+/** Permissionless: a Closed launch with no pool 3 days after window_end becomes Failed (full refunds). */
+export const ixFailStuckLaunch = (launch) => ix(STIRPS, [W(launch)], sx('fail_stuck_launch'))
 export const ixClaimExcessRefund = (buyer, launch, solVault, mint) =>
   ix(STIRPS, [SW(buyer), R(launch), W(commitPda(launch, mint)), W(solVault), R(SYSTEM)], sx('claim_excess_refund'))
 export const ixClaim = (buyer, launch, a, mint, coinMint, tokenProgram) =>

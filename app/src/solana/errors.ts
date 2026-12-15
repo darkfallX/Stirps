@@ -38,6 +38,7 @@ export type ActionName =
   | 'create_launch'
   | 'commit'
   | 'close_window'
+  | 'fail_stuck_launch'
   | 'open_pool'
   | 'claim_excess_refund'
   | 'claim'

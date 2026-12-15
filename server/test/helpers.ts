@@ -39,6 +39,7 @@ export function testConfig(over: Partial<Config> = {}): Config {
     solanaDevnetRpc: 'http://rpc.invalid',
     coingecko: { base: 'https://pro-api.coingecko.test/api/v3', header: 'x-cg-pro-api-key', key: TEST_CG_KEY },
     passSignerSeed: new Uint8Array(32).fill(9),
+    faucetSeed: null,
     devnetJudgeCodes: [],
     trustProxy: false,
     sniperPollMs: 0,

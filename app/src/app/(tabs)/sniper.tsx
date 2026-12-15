@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { SpeedBar, SpeedBarLegend } from '../../components/SpeedBar'
 import { StatTile, StatTiles, StatTilesSkeleton } from '../../components/StatTile'
+import { StirpsStrip } from '../../components/StirpsStrip'
 import { PressableScale } from '../../components/ui/PressableScale'
 import { Segmented } from '../../components/ui/Segmented'
 import { Screen } from '../../components/ui/Screen'
@@ -90,29 +91,23 @@ export default function SniperScreen() {
             <StatTile
               label="Launch block"
               value={formatPct(q.data.summary.medianFirstBlockSharePct, { decimals: 1 })}
-              sub="median share"
+              sub="bought in block 0"
             />
             <StatTile
               label="First 2 s"
               value={formatPct(q.data.summary.medianFirst2sSharePct, { decimals: 1 })}
-              sub="median share"
+              sub="in opening 2 s"
             />
             <StatTile
               label="Top 3 wallets"
               value={formatPct(q.data.summary.medianTop3SharePct, { decimals: 1 })}
-              sub="first minute"
+              sub="taken by 3 buyers"
             />
           </StatTiles>
-          <View
-            style={styles.strip}
-            accessible
-            accessibilityLabel="Stirps on Seeker: zero speed edge, one fixed price, equal split"
-          >
-            <Text style={[type.pill, { color: color.onInk }]}>Stirps on Seeker</Text>
-            <Text style={[type.body, { color: color.onInk, marginTop: 2 }]}>
-              0% speed edge · one fixed price · equal split
-            </Text>
-          </View>
+          <Text style={type.small}>
+            Median share of first-minute buying taken in the opening seconds, before people can react.
+          </Text>
+          <StirpsStrip />
 
           <Segmented options={FILTERS} value={filter} onChange={setFilter} />
           <SpeedBarLegend compact right={`${formatCount(q.data.summary.completeReceipts)} launches`} />
@@ -211,7 +206,6 @@ const styles = StyleSheet.create({
     borderColor: color.line,
     backgroundColor: color.surface,
   },
-  strip: { backgroundColor: color.ink, borderRadius: radius.tile, padding: 14 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   meta: { marginTop: 2, marginBottom: space.md, minHeight: 22 },
   stats: { flexDirection: 'row', justifyContent: 'space-between', marginTop: space.md },

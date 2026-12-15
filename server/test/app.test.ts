@@ -8,20 +8,23 @@ import { decodePubkey } from '../src/base58.ts';
 import { makeCoinGecko } from '../src/coingecko.ts';
 import type { Cluster } from '../src/env.ts';
 import { addJudgeCode, judgePseudoMint, makePassSigner, publicKeyFromRaw } from '../src/pass.ts';
+import type { RpcCall } from '../src/sgt.ts';
 import { TEST_CG_KEY, clock, fakeFetch, fixtureRpc, memDb, testConfig, testWallet } from './helpers.ts';
+
+const FAUCET_SEED = new Uint8Array(32).fill(7);
 
 const LAUNCH = '4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T';
 const SGT_MINT = '5mXbkqKz883aufhAsx3p5Z1NcvD2ppZbdTTznM6oUKLj';
 
-function setup(opts: { cluster?: Cluster; cg?: (url: string) => { status?: number; body?: unknown }; withSgt?: boolean } = {}) {
+function setup(opts: { cluster?: Cluster; cg?: (url: string) => { status?: number; body?: unknown }; withSgt?: boolean; faucet?: boolean; devnetRpc?: RpcCall } = {}) {
   const db = memDb();
   const c = clock();
   const wallet = testWallet();
   const f = fakeFetch(opts.cg ?? (() => ({ status: 404 })));
   const { rpc, calls: rpcCalls } = fixtureRpc(wallet.raw, { withSgt: opts.withSgt });
-  const config = testConfig({ cluster: opts.cluster ?? 'devnet' });
+  const config = testConfig({ cluster: opts.cluster ?? 'devnet', faucetSeed: opts.faucet ? FAUCET_SEED : null });
   const signer = makePassSigner(config.passSignerSeed);
-  const app = createServerApp({ config, db, cg: makeCoinGecko({ db, config: config.coingecko, fetchImpl: f.fn, now: c.now }), signer, mainnetRpc: rpc, now: c.now });
+  const app = createServerApp({ config, db, cg: makeCoinGecko({ db, config: config.coingecko, fetchImpl: f.fn, now: c.now }), signer, mainnetRpc: rpc, devnetRpc: opts.devnetRpc, now: c.now });
   const call = (method: string, path: string, body?: unknown, ip = '9.9.9.9') => app.handle({ method, path, body, ip } satisfies AppRequest);
   const signIn = async () => {
     const ch = await call('POST', '/api/auth/challenge', { wallet: wallet.address });
@@ -210,4 +213,70 @@ test('GET /favicon.png serves the Stirps icon for wallets', async () => {
   assert.equal(r.headers?.['cache-control'], 'public, max-age=86400');
   assert.ok(r.body instanceof Uint8Array);
   assert.deepEqual([...(r.body as Uint8Array).subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'PNG signature');
+});
+
+// ---------------------------------------------------------------- devnet faucet
+function faucetRpc(fail = false) {
+  const calls: string[] = [];
+  const rpc: RpcCall = async (method) => {
+    calls.push(method);
+    if (method === 'getLatestBlockhash') return { value: { blockhash: 'EkSnNWid2cvwEVnVx9aBqawnmiCNiDgp3gUdkDPTKN1N', lastValidBlockHeight: 1 } };
+    if (fail) throw new Error('blockhash expired');
+    return '5AKyyidY5tpbsnz8WGmmVeRyXhWHtXHa4R7KTZaAm6oDmZFGz1FfDHZKjK8c5uoYkHkgfvwEvSCdsLifeV3rDQ1R';
+  };
+  return { rpc, calls };
+}
+
+test('faucet: devnet drip of 0.15 SOL, then 429 for the same wallet within 24 h', async () => {
+  const r = faucetRpc();
+  const s = setup({ faucet: true, devnetRpc: r.rpc });
+  const health = (await s.call('GET', '/health')).body as { faucetConfigured: boolean; faucetPubkey: string };
+  assert.equal(health.faucetConfigured, true);
+  assert.match(health.faucetPubkey, /^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
+  const ok = await s.call('POST', '/api/devnet/faucet', { wallet: s.wallet.address });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(ok.body, {
+    signature: '5AKyyidY5tpbsnz8WGmmVeRyXhWHtXHa4R7KTZaAm6oDmZFGz1FfDHZKjK8c5uoYkHkgfvwEvSCdsLifeV3rDQ1R',
+    lamports: 150_000_000,
+    explorerUrl: 'https://explorer.solana.com/tx/5AKyyidY5tpbsnz8WGmmVeRyXhWHtXHa4R7KTZaAm6oDmZFGz1FfDHZKjK8c5uoYkHkgfvwEvSCdsLifeV3rDQ1R?cluster=devnet',
+  });
+  assert.deepEqual(r.calls, ['getLatestBlockhash', 'sendTransaction']);
+  const again = await s.call('POST', '/api/devnet/faucet', { wallet: s.wallet.address });
+  assert.deepEqual([again.status, (again.body as { error: { code: string } }).error.code], [429, 'RATE_LIMITED']);
+  s.clock.advance(24 * 60 * 60_000 + 1);
+  assert.equal((await s.call('POST', '/api/devnet/faucet', { wallet: s.wallet.address })).status, 200);
+});
+
+test('faucet: 403 on mainnet, 503 when not configured, 400 for a bad or self address', async () => {
+  const main = setup({ cluster: 'mainnet', faucet: true, devnetRpc: faucetRpc().rpc });
+  const m = await main.call('POST', '/api/devnet/faucet', { wallet: main.wallet.address });
+  assert.deepEqual([m.status, (m.body as { error: { code: string } }).error.code], [403, 'FAUCET_DEVNET_ONLY']);
+  const off = setup();
+  assert.equal(((await off.call('GET', '/health')).body as { faucetConfigured: boolean }).faucetConfigured, false);
+  const o = await off.call('POST', '/api/devnet/faucet', { wallet: off.wallet.address });
+  assert.deepEqual([o.status, (o.body as { error: { code: string } }).error.code], [503, 'FAUCET_UNAVAILABLE']);
+  const s = setup({ faucet: true, devnetRpc: faucetRpc().rpc });
+  assert.equal((await s.call('POST', '/api/devnet/faucet', { wallet: 'not-an-address' })).status, 400);
+  const self = ((await s.call('GET', '/health')).body as { faucetPubkey: string }).faucetPubkey;
+  assert.equal((await s.call('POST', '/api/devnet/faucet', { wallet: self })).status, 400);
+});
+
+test('faucet: a failed send does not use up the wallet; errors never contain the seed', async () => {
+  const bad = faucetRpc(true);
+  const s = setup({ faucet: true, devnetRpc: bad.rpc });
+  const r = await s.call('POST', '/api/devnet/faucet', { wallet: s.wallet.address });
+  assert.deepEqual([r.status, (r.body as { error: { code: string } }).error.code], [502, 'FAUCET_SEND_FAILED']);
+  const text = JSON.stringify(r.body) + JSON.stringify((await s.call('GET', '/health')).body);
+  assert.ok(!text.includes(Buffer.from(FAUCET_SEED).toString('hex')));
+  assert.ok(!text.includes(Buffer.from(FAUCET_SEED).toString('base64')));
+  // The wallet can try again (only the IP counter moved).
+  const retry = await s.call('POST', '/api/devnet/faucet', { wallet: s.wallet.address });
+  assert.equal(retry.status, 502);
+});
+
+test('faucet: at most 15 drips per IP per day', async () => {
+  const s = setup({ faucet: true, devnetRpc: faucetRpc().rpc });
+  let last = 0;
+  for (let i = 0; i < 16; i++) last = (await s.call('POST', '/api/devnet/faucet', { wallet: testWallet().address }, '7.7.7.7')).status;
+  assert.equal(last, 429);
 });

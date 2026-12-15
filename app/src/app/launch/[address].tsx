@@ -3,7 +3,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useReminders, useReminderToggle } from '../../state/reminders'
+import { FaucetButton } from '../../components/FaucetButton'
 import { LivePulseDot } from '../../components/ui/LivePulseDot'
+import { useBalanceQuery } from '../../features/account/data-access/use-balance-query'
 import { coinTitle, FillBar } from '../../components/LaunchCard'
 import { BottomSheet } from '../../components/ui/BottomSheet'
 import { Screen } from '../../components/ui/Screen'
@@ -288,11 +290,9 @@ function PositionCard({
   const badge = PASS_BADGE[record.passKind]
   return (
     <Card title="Your position" right={<Pill label={badge.label} tone={badge.tone} />}>
-      <KeyValue
-        k="Committed"
-        v={`Level ${p.level}/${LEVELS} · ${formatCoins(p.committed, launch.coinDecimals)} ${unit}`}
-      />
       <KeyValue k="Deposited" v={`${formatSol(p.deposit)} · ${usd(p.deposit)}`} />
+      <KeyValue k="Coins committed" v={`${formatCoins(p.committed, launch.coinDecimals)} ${unit}`} />
+      <KeyValue k="Size" v={`Level ${p.level}/${LEVELS}`} mono={false} />
       {launch.state !== 'Failed' ? (
         <KeyValue
           k={p.final ? 'Your coins' : 'Your coins if it closed now'}
@@ -329,11 +329,12 @@ const DONE_TITLE: Record<ActionReceipt['action'], string> = {
   create_launch: 'Launch created',
   commit: 'Commit confirmed',
   close_window: 'Window closed · split computed',
+  fail_stuck_launch: 'Launch cancelled · refunds open',
   open_pool: 'Raydium pool opened · LP burned',
   claim_excess_refund: 'Excess SOL refunded',
   claim: 'Claimed',
   refund: 'Full SOL refund sent',
-  close_commit: 'Commit rent reclaimed',
+  close_commit: 'Account deposit returned',
   claim_creator_proceeds: 'Creator proceeds claimed',
   reclaim_failed: 'Coins and pool reserve reclaimed',
 }
@@ -364,13 +365,11 @@ function TxResult({
         {r.commit ? (
           <>
             <KeyValue
-              k="Level"
-              v={`${r.commit.level}/${LEVELS} · ${formatCoins(r.commit.coins, launch.coinDecimals)} ${unit}`}
-            />
-            <KeyValue
               k="Deposited"
               v={`${formatSol(r.commit.depositLamports, 9)} · ${usd(r.commit.depositLamports)}`}
             />
+            <KeyValue k="Coins" v={`${formatCoins(r.commit.coins, launch.coinDecimals)} ${unit}`} />
+            <KeyValue k="Size" v={`Level ${r.commit.level}/${LEVELS}`} mono={false} />
             <KeyValue
               k="Pass"
               v={r.commit.passKind === 'seeker' ? 'Seeker verified' : 'Judge pass · devnet'}
@@ -516,6 +515,11 @@ function ActionBar({
   const { wallet, mode } = useSession()
   const [sheet, setSheet] = useState(false)
   const step = stepLine(actions.state)
+  const balance = useBalanceQuery()
+  // A nearly empty devnet wallet gets the faucet right where it would commit.
+  const lowSol = balance.data != null && balance.data < 20_000_000n
+  // The program's 3-day grace before anyone can fail a closed launch whose pool never opened.
+  const stuck = launch.state === 'Closed' && nowSec >= launch.windowEnd + 259_200n
   const rent = useRentExempt(ACCOUNT_SIZE.CommitRecord).data ?? null
   const rentLabel = rent !== null ? ` · ${formatSol(rent)}` : ''
   const isCreator = !!wallet && wallet === launch.creator
@@ -606,6 +610,7 @@ function ActionBar({
           <Card>
             <Button label="Commit to launch" onPress={() => setSheet(true)} disabled={!!actions.state.running} />
             <Text style={[type.small, { marginTop: space.sm }]}>One commit per phone · 1/10 to 10/10 of the cap</Text>
+            {lowSol ? <FaucetButton style={{ marginTop: space.md }} /> : null}
           </Card>
           <CommitSheet
             visible={sheet}
@@ -624,7 +629,7 @@ function ActionBar({
           {result}
           <Card>
             <ActionButton
-              label="Close window and compute split"
+              label="Close launch and share out coins"
               name="close_window"
               actions={actions}
               onPress={() => void actions.closeWindow()}
@@ -657,6 +662,15 @@ function ActionBar({
             <Text style={[type.small, { marginTop: space.sm }]}>
               Anyone can open it · pool at the sale price · LP burned
             </Text>
+            {stuck ? (
+              <ActionButton
+                label="Cancel stuck launch · enable refunds"
+                name="fail_stuck_launch"
+                variant="outline"
+                actions={actions}
+                onPress={() => void actions.failStuckLaunch()}
+              />
+            ) : null}
             {stepText}
           </Card>
         </>
@@ -683,7 +697,7 @@ function ActionBar({
             ) : null}
             {record && settled ? (
               <ActionButton
-                label={`Reclaim commit rent${rentLabel}`}
+                label={`Get back account deposit${rentLabel}`}
                 name="close_commit"
                 variant={canClaim ? 'outline' : 'primary'}
                 actions={actions}
@@ -723,7 +737,7 @@ function ActionBar({
               ) : null}
               {record && settled ? (
                 <ActionButton
-                  label={`Reclaim commit rent${rentLabel}`}
+                  label={`Get back account deposit${rentLabel}`}
                   name="close_commit"
                   variant="outline"
                   actions={actions}
@@ -815,14 +829,16 @@ function CommitSheet({
                   accessibilityState={{ selected: on, disabled: busy }}
                   style={[styles.levelRow, on && styles.levelRowOn]}
                 >
-                  <Text style={[type.amount, { width: 52 }]}>{r.k}/10</Text>
+                  <Text style={[type.amount, { width: 92 }]} numberOfLines={1}>
+                    {r.deposit !== null ? formatSol(r.deposit) : '--'}
+                  </Text>
+                  <Text style={[type.small, { width: 58 }]} numberOfLines={1}>
+                    {r.deposit !== null ? usd(r.deposit) : '--'}
+                  </Text>
                   <Text style={[type.mono, { flex: 1 }]} numberOfLines={1}>
                     {formatCoins(r.coins, launch.coinDecimals)} {unit}
                   </Text>
-                  <Text style={type.amount}>{r.deposit !== null ? formatSol(r.deposit) : '--'}</Text>
-                  <Text style={[type.small, { width: 70, textAlign: 'right' }]}>
-                    {r.deposit !== null ? usd(r.deposit) : '--'}
-                  </Text>
+                  <Text style={[type.small, { width: 34, textAlign: 'right' }]}>{r.k}/10</Text>
                 </Pressable>
               )
             })}
@@ -831,13 +847,14 @@ function CommitSheet({
             <View style={styles.summary}>
               <Text style={[type.small, { marginBottom: space.xs }]}>You will sign</Text>
               <KeyValue
-                k="Level"
-                v={`${chosen.k}/${LEVELS} · ${formatCoins(chosen.coins, launch.coinDecimals, launch.coinDecimals)} ${unit}`}
-              />
-              <KeyValue
                 k="Deposit"
                 v={chosen.deposit !== null ? `${formatSol(chosen.deposit, 9)} · ${usd(chosen.deposit)}` : '--'}
               />
+              <KeyValue
+                k="Coins"
+                v={`${formatCoins(chosen.coins, launch.coinDecimals, launch.coinDecimals)} ${unit}`}
+              />
+              <KeyValue k="Size" v={`Level ${chosen.k}/${LEVELS} of the per-phone cap`} mono={false} />
               <KeyValue
                 k="Pass"
                 v={mode === 'seeker' ? 'Seeker verified' : 'Judge pass · devnet · not a Seeker'}
@@ -854,7 +871,7 @@ function CommitSheet({
             </View>
           ) : null}
           <Button
-            label={`Commit level ${level}/10`}
+            label={chosen?.deposit != null ? `Commit ${formatSol(chosen.deposit)}` : 'Commit'}
             loading={busy}
             disabled={!!running || chosen?.deposit === null}
             onPress={() => void actions.commit(level)}

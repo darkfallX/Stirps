@@ -66,5 +66,27 @@ export function useRefreshSniperBoard() {
 /** Recent and trending Solana pools from CoinGecko, for pricing a new launch. */
 export function useComparables() {
   const { api, serverUrl } = useSession()
-  return useQuery({ queryKey: ['comparables', serverUrl], queryFn: () => api.comparables(), staleTime: 60_000, retry: 1 })
+  return useQuery({
+    queryKey: ['comparables', serverUrl],
+    queryFn: () => api.comparables(),
+    staleTime: 60_000,
+    retry: 1,
+  })
+}
+
+/** Devnet SOL from the server's faucet; re-reads the wallet balance once it lands. */
+export function useDevnetFaucet() {
+  const { api, wallet } = useSession()
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => {
+      if (!wallet) throw new Error('Connect a wallet first')
+      return api.requestDevnetSol(wallet)
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['balance'] })
+      // The transfer confirms a moment after the server returns.
+      setTimeout(() => void qc.invalidateQueries({ queryKey: ['balance'] }), 4000)
+    },
+  })
 }

@@ -6,7 +6,9 @@ On Solana today, bots buy a new coin in its first block and sell it to people a 
 - **Speed:** everyone commits during a window and pays the same price.
 - **Wallet farms:** the sale counts Seeker Genesis Tokens (one per phone), not wallets.
 
-Built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track. Native Android, from the official Solana Mobile template.
+The app's **Sniper Board** is the live proof of the problem: with CoinGecko data it shows, for real new Solana launches, how much was bought in the very first block.
+
+Built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track, starting from the official Solana Mobile Expo template. Native Android.
 
 ---
 
@@ -49,19 +51,17 @@ Built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track. Nativ
 - **Seeker owner:** connect the wallet (Mobile Wallet Adapter / Seed Vault). Profile shows **Seeker #N**, from the real mainnet SGT, and your `.skr` Seeker ID if you set one. Open the live launch **Stirps Fair (FAIR)** (open through Dec 31), pick a level, read exactly what you will sign, confirm in the wallet, and get a receipt with an Explorer link. Then tap **Try a second commit**: the program refuses it, and the failed transaction lands on chain with its own Explorer link.
 - **Judge without a Seeker:** Profile, Judge pass: enter one of these codes. A loud "Judge pass · devnet · not a Seeker" banner stays on screen.
 
-  | Devnet judge codes |
-  |---|
-  | `judge-StirpsDemo01` |
-  | `judge-StirpsDemo02` |
-  | `judge-StirpsDemo03` |
-  | `judge-StirpsDemo04` |
-  | `judge-StirpsDemo05` |
-  | `judge-StirpsDemo06` |
+  | Devnet judge codes | |
+  |---|---|
+  | `judge-StirpsDemo01` | `judge-StirpsDemo04` |
+  | `judge-StirpsDemo02` | `judge-StirpsDemo05` |
+  | `judge-StirpsDemo03` | `judge-StirpsDemo06` |
 
   They are devnet only and never work on mainnet. Each code acts as one phone per launch: pick one, commit on **Stirps Fair (FAIR)** (open through Dec 31), then tap **Try a second commit** to see the same code refused on chain.
 - **Watch mode:** any wallet without an SGT, or no wallet at all. Browse launches, the Sniper Board and coin pages; committing is locked with a plain explanation.
 
-You need devnet SOL in the wallet to commit. Level 1/10 of FAIR is 0.01 SOL, plus about 0.00067 SOL of rent, which comes back.
+**Devnet SOL:** committing needs a little (level 1/10 of FAIR is 0.01 SOL, plus about 0.00067 SOL of rent that comes back). On a non-Seeker Android phone, install **Phantom** or **Solflare** and switch it to **Solana Devnet** (in Phantom: Settings, Developer Settings, Testnet Mode).
+Then tap **Get 0.15 devnet SOL** in Stirps (Profile, or on a live launch when the wallet is nearly empty), or use [faucet.solana.com](https://faucet.solana.com).
 
 ---
 
@@ -135,7 +135,7 @@ STPD, as read back with the app's own decoders:
 |---|---|
 | `crates/stirps-core` (split math, mint, SGT and pass checks, real mainnet fixtures) | **53/53** |
 | Anchor program host tests (layout fixtures, Raydium constants), mainnet and devnet builds | **5/5** and **5/5** |
-| Validator suite: **real Raydium CPMM bytecode** and real SGT bytes, under each cluster's **cloned feature set**, deployed through the CLI | **devnet 12/12** (33 on-chain refusal checks, 51 exact value checks), **mainnet 2/2** |
+| Validator suite: **real Raydium CPMM bytecode** and real SGT bytes, under each cluster's **cloned feature set**, deployed through the CLI | **devnet 12/12** (35 on-chain refusal checks, 51 exact value checks), **mainnet 2/2** |
 | `server/` | **66/66** |
 | `app/`: instruction builders byte for byte against the validator suite and the IDL, errors, signing, view logic | **128/128** |
 | App's create-launch instructions on a validator (`anchor/scripts/prove-create-launch.sh`) | new coin + launch in one 975-byte transaction, creator the only signer; freeze-authority coin refused |
@@ -146,12 +146,13 @@ STPD, as read back with the app's own decoders:
 
 The video goes here once it is recorded: **pending**. It shows only things that really happen:
 
-1. **Sniper Board:** live CoinGecko receipts show how much of each new launch was bought in the launch block and the first 2 seconds.
-2. **A fair launch on a Seeker:** open FAIR (or ROOT before Dec 17), pick a level, read exactly what you sign, confirm in the Seed Vault wallet, and see the receipt.
-3. **Second commit:** "Try a second commit" is refused **on chain**; open the failed transaction in Explorer.
-4. **Equal split and pool:** STPD's window closed at the equal cap (C\* = 700), and its Raydium pool opened at the sale price with LP supply 0.
-5. **Claim, then the coin page:** live reserves and price against the launch price.
-6. **Watch mode:** a phone with no SGT can browse but not commit.
+1. **The idea (first 20 s):** one equal share per Seeker phone, at one fixed price. Open the live launch FAIR (or ROOT before Dec 17).
+2. **Why it matters:** a quick look at the Sniper Board. Live CoinGecko receipts show how much of today's Solana launches was bought in the launch block and the first 2 seconds.
+3. **Commit on a Seeker:** pick a level, read exactly what you sign, confirm in the Seed Vault wallet, and see the receipt.
+4. **Second commit:** "Try a second commit" is refused **on chain**; open the failed transaction in Explorer.
+5. **Equal split and pool:** STPD's window closed at the equal cap (C\* = 700), and its Raydium pool opened at the sale price with LP supply 0.
+6. **The coin page:** live reserves and price against the launch price.
+7. **Watch mode:** a phone with no SGT can browse but not commit.
 
 ---
 
@@ -194,6 +195,7 @@ On **Windows**, reanimated's C++ object paths pass 260 characters, and the SDK's
 ## Status and limitations
 
 **Verified:**
+- **The mainnet build exists and passes its tests**, with the real mainnet SGT under mainnet's cloned feature set. It is the default build: it checks the SGT on chain (`commit_direct`), and the pass code isn't compiled in at all. Its open_pool code is the same code the devnet build runs against the real Raydium bytecode; only the pinned Raydium addresses differ. Devnet is used for judging; it isn't a limit of the design.
 - the program on devnet, including the full lifecycle and the real Raydium pool;
 - every test suite above;
 - the live HTTPS server (`https://stirps-production.up.railway.app`: CoinGecko configured, the persistent pass signer `3Y47L6FC…w8C3`);
@@ -205,7 +207,7 @@ On **Windows**, reanimated's C++ object paths pass 260 characters, and the SDK's
 - **No demo video.**
 - **No release keystore.** The APK is debug-signed; the dApp Store needs a release key.
 - **`.skr` covers main domains only.** Names a wallet owns but never set as main don't show.
-- **`fail_stuck_launch` is on chain only.** It is permissionless and tested on the validator, but the app has no button for it yet.
+- **`fail_stuck_launch`'s success path hasn't run end to end.** The app has the button ("Cancel stuck launch · enable refunds", shown 3 days after close), and the validator suite checks its refusals (`WrongState` while live, `WindowNotEnded` inside the 3 days). The success path needs 3 days to pass, which a local validator can't fast-forward, so it hasn't been run end to end.
 - **The second-commit demo needs the wallet's cooperation.** It asks the wallet to sign only (`signTransactions`) and sends with preflight off, so the refusal lands on chain. Some wallets refuse to sign a transaction their simulation says will fail. This hasn't been tried with the Seed Vault wallet on a device. If it refuses, the app still shows the refusal, but without an on-chain transaction to open.
 
 Stirps runs on devnet. Nothing here touches mainnet funds.

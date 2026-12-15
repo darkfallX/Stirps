@@ -239,6 +239,8 @@ if (MODE === 'devnet') {
 
     // close_window before the window ends is refused.
     await L.expectFail(rpc.send([L.ixCloseWindow(M.launch)], phones.thief), /WindowNotEnded/)
+    // fail_stuck_launch only applies to a Closed launch: refused while Live.
+    await L.expectFail(rpc.send([L.ixFailStuckLaunch(M.launch)], phones.thief), /WrongState/)
   })
 
   test('g) commit_direct with a REAL Seeker Genesis Token (frozen, owner set to the test buyer)', async () => {
@@ -259,6 +261,9 @@ if (MODE === 'devnet') {
     await L.expectFail(rpc.send([L.ixCloseWindow(M.launch)], stranger), /WrongState/)
     const s = await launchState(M.launch)
     assert.equal(s.state, 'Closed')
+    // fail_stuck_launch is refused inside the 3-day grace period, and the launch stays Closed.
+    await L.expectFail(rpc.send([L.ixFailStuckLaunch(M.launch)], stranger), /WindowNotEnded/)
+    assert.equal((await launchState(M.launch)).state, 'Closed')
     // Commits 100 + 1000 + 1000 coins (x1e6 base) against 1500 for sale: C* = (1500 - 100) / 2 = 700.
     assert.equal(s.capStar, 700_000_000n)
     assert.equal(s.allocated, 1_500_000_000n)

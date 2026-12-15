@@ -16,6 +16,7 @@ import { CLUSTER_TAG, JUDGE_BANNER, consumeChallenge, createChallenge, issuePass
 import type { RpcCall } from './sgt.ts';
 import { findSeekerGenesisTokens } from './sgt.ts';
 import { boardSummary, rowToReceipt, runSniperCycle } from './sniper.ts';
+import { FAUCET_LAMPORTS, makeFaucet, sendDrip } from './faucet.ts';
 import { findSkrName } from './skr.ts';
 
 const FAVICON = new Uint8Array(readFileSync(new URL('./favicon.png', import.meta.url)));
@@ -40,6 +41,8 @@ export interface AppDeps {
   cg: CoinGecko;
   signer: PassSigner;
   mainnetRpc: RpcCall;
+  /** Devnet RPC for the faucet; without it the faucet answers 503. */
+  devnetRpc?: RpcCall;
   now?: () => number;
   push?: PushTransport;
   log?: (msg: string) => void;
@@ -100,6 +103,7 @@ export function createServerApp(deps: AppDeps) {
   const { config, db, cg, signer } = deps;
   const now = deps.now ?? Date.now;
   const log = deps.log ?? (() => {});
+  const faucet = makeFaucet(config.faucetSeed);
   const sniper = { running: false, lastPollAt: null as number | null, lastRefreshRequestAt: 0, lastResult: null as unknown };
 
   const withAttribution = (body: Record<string, unknown>, fetchedAt: number, stale = false) => ({
@@ -208,6 +212,8 @@ export function createServerApp(deps: AppDeps) {
       passSignerEphemeral: signer.ephemeral,
       programId: config.programId,
       cluster: config.cluster,
+      faucetConfigured: !!faucet && !!deps.devnetRpc,
+      faucetPubkey: faucet?.publicKey ?? null,
       sniperPoolsCount: Number((db.prepare('SELECT COUNT(*) AS n FROM sniper_pools').get() as { n: number }).n),
       lastPollAt: sniper.lastPollAt,
     },
@@ -341,6 +347,34 @@ export function createServerApp(deps: AppDeps) {
         ? { verified: true, sgtMint: first.mint, memberNumber: first.memberNumber, count: found.length, skrName }
         : { verified: false, skrName },
     };
+  });
+
+  // ---------------------------------------------------------------- devnet faucet
+  route('POST', '/api/devnet/faucet', async (req) => {
+    if (config.cluster === 'mainnet') throw new HttpError(403, 'FAUCET_DEVNET_ONLY', 'The faucet only runs on devnet.');
+    if (!faucet || !deps.devnetRpc) throw new HttpError(503, 'FAUCET_UNAVAILABLE', 'The devnet faucet is not set up on this server. Try https://faucet.solana.com');
+    const wallet = requirePubkey(req.body, 'wallet');
+    if (wallet === faucet.publicKey) throw bad('wallet must not be the faucet itself');
+    const day = 24 * 60 * 60_000;
+    if (!hitRateLimit(db, `faucet-ip:${req.ip ?? 'unknown'}`, 15, day, now())) {
+      throw new HttpError(429, 'RATE_LIMITED', 'Faucet limit reached from this network. Try https://faucet.solana.com');
+    }
+    const walletKey = `faucet-wallet:${wallet}`;
+    if (!hitRateLimit(db, walletKey, 1, day, now())) {
+      throw new HttpError(429, 'RATE_LIMITED', 'This wallet already got devnet SOL in the last 24 hours. Try https://faucet.solana.com');
+    }
+    try {
+      const signature = await sendDrip(deps.devnetRpc, faucet, wallet, FAUCET_LAMPORTS);
+      return {
+        status: 200,
+        body: { signature, lamports: Number(FAUCET_LAMPORTS), explorerUrl: `https://explorer.solana.com/tx/${signature}?cluster=devnet` },
+      };
+    } catch (e) {
+      // A failed send must not cost the wallet its daily drip; the IP count stays to bound retries.
+      db.prepare('DELETE FROM judge_rate_limits WHERE key = ?').run(walletKey);
+      log(`faucet send failed: ${e instanceof Error ? e.message.slice(0, 200) : 'error'}`);
+      throw new HttpError(502, 'FAUCET_SEND_FAILED', 'Could not send devnet SOL right now. Try again in a minute, or use https://faucet.solana.com');
+    }
   });
 
   route('POST', '/api/auth/challenge', (req) => {

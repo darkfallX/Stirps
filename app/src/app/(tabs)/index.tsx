@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { LaunchCard, LaunchCardSkeleton } from '../../components/LaunchCard'
 import { Screen } from '../../components/ui/Screen'
 import { Segmented } from '../../components/ui/Segmented'
+import { StirpsStrip } from '../../components/StirpsStrip'
 import { LivePulseDot } from '../../components/ui/LivePulseDot'
+import { PressableScale } from '../../components/ui/PressableScale'
 import { Button, Card, ErrorCard, Pill } from '../../components/ui/primitives'
 import { errorMessage } from '../../lib/api'
 import { formatUsd } from '../../lib/format'
@@ -13,7 +15,7 @@ import { useLaunchesQuery } from '../../state/launches'
 import { usePrices } from '../../state/queries'
 import { useSession } from '../../state/session'
 import { useNow } from '../../theme/motion'
-import { space, type } from '../../theme/tokens'
+import { color, radius, space, type } from '../../theme/tokens'
 
 const MODE_PILL = {
   seeker: { label: 'Seeker verified', tone: 'ink' },
@@ -78,6 +80,23 @@ export default function LaunchesScreen() {
         {prices.isError ? <Text style={type.small}>Prices offline</Text> : null}
       </View>
 
+      <StirpsStrip />
+      {mode === 'watch' ? (
+        <PressableScale
+          onPress={() => router.navigate('/profile')}
+          accessibilityRole="button"
+          accessibilityLabel="Testing without a Seeker? Open Profile to enter a devnet judge code"
+        >
+          <View style={styles.hint}>
+            <View style={{ flex: 1 }}>
+              <Text style={type.body}>Testing without a Seeker?</Text>
+              <Text style={[type.small, { marginTop: 2 }]}>Enter a devnet judge code in Profile to commit.</Text>
+            </View>
+            <Text style={[type.pill, { color: color.ink }]}>Profile</Text>
+          </View>
+        </PressableScale>
+      ) : null}
+
       <Segmented
         value={tab}
         onChange={setTab}
@@ -126,3 +145,16 @@ export default function LaunchesScreen() {
     </Screen>
   )
 }
+
+const styles = StyleSheet.create({
+  hint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    padding: 14,
+    borderRadius: radius.tile,
+    borderWidth: 1,
+    borderColor: color.line,
+    backgroundColor: color.surface,
+  },
+})

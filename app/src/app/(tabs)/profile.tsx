@@ -1,6 +1,7 @@
 import * as Clipboard from 'expo-clipboard'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import { FaucetButton } from '../../components/FaucetButton'
 import { Screen } from '../../components/ui/Screen'
 import { Button, Card, Divider, ErrorCard, KeyValue, MonoValue, Pill, Skeleton } from '../../components/ui/primitives'
 import { useBalanceQuery } from '../../features/account/data-access/use-balance-query'
@@ -25,8 +26,11 @@ export default function ProfileScreen() {
       <MyLaunchesCard />
       <JudgeCard />
       <NotificationsCard />
-      {/* Keyed by the saved URL: when it restores from storage, the input shows it. */}
-      <ServerCard key={serverUrl} />
+      {/* Server overrides stay one tap away, out of a first-time user's way. */}
+      <DeveloperSection>
+        {/* Keyed by the saved URL: when it restores from storage, the input shows it. */}
+        <ServerCard key={serverUrl} />
+      </DeveloperSection>
     </Screen>
   )
 }
@@ -145,6 +149,27 @@ function NotificationsCard() {
   )
 }
 
+// ------------------------------------------------------------------ developer
+
+function DeveloperSection({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <View style={{ gap: space.md }}>
+      <Pressable
+        onPress={() => setOpen((o) => !o)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`Developer: server and network, ${open ? 'hide' : 'show'}`}
+        style={styles.devRow}
+      >
+        <Text style={type.body}>Developer</Text>
+        <Text style={type.small}>Server &amp; network · {open ? 'Hide' : 'Show'}</Text>
+      </Pressable>
+      {open ? children : null}
+    </View>
+  )
+}
+
 // ------------------------------------------------------------------ wallet
 
 function WalletCard() {
@@ -192,6 +217,7 @@ function WalletCard() {
           value={balance.isError ? 'Unavailable' : formatSol(balance.data ?? null)}
         />
       )}
+      {balance.data != null && balance.data < 50_000_000n ? <FaucetButton style={{ marginTop: space.md }} /> : null}
       <Divider />
       <KeyValue k="Address" v={truncateAddress(wallet, 6, 6)} />
       <View style={styles.row}>
@@ -427,6 +453,17 @@ function ServerCard() {
 }
 
 const styles = StyleSheet.create({
+  devRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderRadius: radius.tile,
+    borderWidth: 1,
+    borderColor: color.line,
+    backgroundColor: color.surface,
+  },
   myRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 52 },
   row: { flexDirection: 'row', gap: space.sm, marginTop: space.sm },
   input: {

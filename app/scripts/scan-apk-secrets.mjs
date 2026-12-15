@@ -40,7 +40,7 @@ function* files(d) {
 
 const targets = [...files(dir), apk]
 let failed = false
-for (const name of ['CG_PRO_KEY', 'SEEKER_PASS_SIGNER_SECRET']) {
+for (const name of ['CG_PRO_KEY', 'SEEKER_PASS_SIGNER_SECRET', 'DEVNET_FAUCET_SECRET']) {
   const ns = needles(name)
   if (!ns) {
     console.log(`${name}: NOT SET in .env (nothing to scan for)`)

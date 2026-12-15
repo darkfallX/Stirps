@@ -24,6 +24,7 @@ import {
   buildClaimIx,
   buildCloseCommitIx,
   buildCloseWindowIx,
+  buildFailStuckLaunchIx,
   buildCommitWithPassIxs,
   buildOpenPoolIxs,
   buildReclaimFailedIx,
@@ -212,6 +213,9 @@ export function useLaunchActions(launchAddress: string, launch: Launch, commitMi
   const base = { programId: PROGRAM_ID, launchAddress }
   const actions = {
     commit,
+    failStuckLaunch: simple('fail_stuck_launch', async () => [
+      buildFailStuckLaunchIx({ programId: PROGRAM_ID, launch: launchAddress }),
+    ]),
     closeWindow: simple('close_window', async () => [
       buildCloseWindowIx({ programId: PROGRAM_ID, launch: launchAddress }),
     ]),

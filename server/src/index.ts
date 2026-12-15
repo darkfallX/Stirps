@@ -23,6 +23,7 @@ const app = createServerApp({
   cg: makeCoinGecko({ db, config: config.coingecko }),
   signer,
   mainnetRpc: makeRpc(config.solanaMainnetRpc),
+  devnetRpc: makeRpc(config.solanaDevnetRpc),
   log,
 });
 
@@ -30,6 +31,7 @@ createServer((req, res) => void app.nodeHandler(req, res)).listen(config.port, (
   log(`stirps server on :${config.port} cluster=${config.cluster} program=${config.programId}`);
   log(`coingecko configured: ${config.coingecko ? 'yes' : 'no'}`);
   // Only the public key is ever printed.
+  log(`devnet faucet: ${config.faucetSeed ? 'configured' : 'off (set DEVNET_FAUCET_SECRET)'}`);
   log(`pass signer public key: ${signer.publicKey}${signer.ephemeral ? ' (EPHEMERAL, devnet testing only; set SEEKER_PASS_SIGNER_SECRET)' : ''}`);
 });
 

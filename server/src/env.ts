@@ -20,6 +20,8 @@ export interface Config {
   coingecko: { base: string; header: string; key: string } | null;
   /** Raw 32-byte Ed25519 seed for the pass signer, or null to generate an ephemeral one. */
   passSignerSeed: Uint8Array | null;
+  /** Raw 32-byte seed of the dedicated devnet faucet wallet, or null (faucet off). Secret, never logged. */
+  faucetSeed: Uint8Array | null;
   devnetJudgeCodes: string[];
   trustProxy: boolean;
   sniperPollMs: number;
@@ -93,6 +95,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     solanaDevnetRpc: env.SOLANA_DEVNET_RPC || 'https://api.devnet.solana.com',
     coingecko,
     passSignerSeed: env.SEEKER_PASS_SIGNER_SECRET ? decodeSeed(env.SEEKER_PASS_SIGNER_SECRET) : null,
+    faucetSeed: env.DEVNET_FAUCET_SECRET ? decodeSeed(env.DEVNET_FAUCET_SECRET) : null,
     devnetJudgeCodes: (env.DEVNET_JUDGE_CODES ?? '')
       .split(',')
       .map((c) => c.trim())
