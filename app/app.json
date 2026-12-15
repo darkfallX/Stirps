@@ -42,14 +42,7 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "usesCleartextTraffic": true
-          }
-        }
-      ],
+      "expo-build-properties",
       "expo-font",
       [
         "expo-notifications",

@@ -25,7 +25,11 @@ void SplashScreen.preventAutoHideAsync().catch(() => {})
 
 // Devnet only: the program, passes and judge flow all live on devnet.
 const cluster = createSolanaDevnet({ url: ENV_SOLANA_RPC })
-export const identity: AppIdentity = { name: 'Stirps', uri: 'https://stirps.app', icon: 'favicon.png' }
+export const identity: AppIdentity = {
+  name: 'Stirps',
+  uri: 'https://stirps-production.up.railway.app',
+  icon: 'favicon.png',
+}
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000 } } })
 
 export default function RootLayout() {

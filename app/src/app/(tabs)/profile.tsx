@@ -418,8 +418,8 @@ function ServerCard() {
         </View>
       ) : result && !result.ok ? (
         <Text style={[type.small, styles.errorText]}>
-          {result.message} On a phone over USB, run adb reverse tcp:8787 tcp:8787 and keep the address
-          http://127.0.0.1:8787.
+          {result.message}
+          {/^http:\/\//i.test(serverUrl) ? ' This build only connects to HTTPS servers.' : ''}
         </Text>
       ) : null}
     </Card>

@@ -201,3 +201,13 @@ test('notifications register and status (no tokens leaked)', async () => {
   const st = await s.call('GET', '/api/notifications/status');
   assert.deepEqual(st.body, { devices: 1, android: 1, ios: 0 });
 });
+
+test('GET /favicon.png serves the Stirps icon for wallets', async () => {
+  const s = setup();
+  const r = await s.call('GET', '/favicon.png');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers?.['content-type'], 'image/png');
+  assert.equal(r.headers?.['cache-control'], 'public, max-age=86400');
+  assert.ok(r.body instanceof Uint8Array);
+  assert.deepEqual([...(r.body as Uint8Array).subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'PNG signature');
+});

@@ -1,5 +1,6 @@
 // HTTP routes. `createServerApp(deps).handle(req)` is pure request -> response,
 // so tests run without binding a port; `nodeHandler` adapts it to node:http.
+import { readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { base58Decode, decodePubkey, isPubkey } from './base58.ts';
 import type { CoinGecko } from './coingecko.ts';
@@ -16,6 +17,8 @@ import type { RpcCall } from './sgt.ts';
 import { findSeekerGenesisTokens } from './sgt.ts';
 import { boardSummary, rowToReceipt, runSniperCycle } from './sniper.ts';
 import { findSkrName } from './skr.ts';
+
+const FAVICON = new Uint8Array(readFileSync(new URL('./favicon.png', import.meta.url)));
 
 export interface AppRequest {
   method: string;
@@ -189,6 +192,13 @@ export function createServerApp(deps: AppDeps) {
   };
 
   // ---------------------------------------------------------------- health
+  // The app's icon: wallets show it during sign-in and signing (MWA identity uri + "favicon.png").
+  route('GET', '/favicon.png', () => ({
+    status: 200,
+    body: FAVICON,
+    headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' },
+  }));
+
   route('GET', '/health', () => ({
     status: 200,
     body: {
@@ -461,7 +471,8 @@ export function createServerApp(deps: AppDeps) {
   async function nodeHandler(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const send = (r: AppResponse) => {
       res.writeHead(r.status, { 'content-type': 'application/json; charset=utf-8', ...COMMON_HEADERS, ...(r.headers ?? {}) });
-      res.end(JSON.stringify(r.body));
+      // Binary bodies (the wallet icon) go out as-is; everything else is JSON.
+      res.end(r.body instanceof Uint8Array ? r.body : JSON.stringify(r.body));
     };
     if (req.method === 'OPTIONS') {
       res.writeHead(204, COMMON_HEADERS);

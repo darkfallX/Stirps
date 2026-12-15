@@ -4,13 +4,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useQuery } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { createApi, DEFAULT_SERVER_URL, errorMessage, normaliseServerUrl, type StirpsApi } from '../lib/api'
+import { createApi, errorMessage, normaliseServerUrl, type StirpsApi } from '../lib/api'
 import { explainError } from '../solana/errors'
 
 const KEY_SERVER = 'stirps.serverUrl'
 const KEY_JUDGE = 'stirps.judgeCode'
 
-export const ENV_SERVER_URL = process.env.EXPO_PUBLIC_API_URL || DEFAULT_SERVER_URL
+/** The public Stirps server (HTTPS). `EXPO_PUBLIC_API_URL` overrides it at build time; Profile, Server overrides it on the phone. */
+export const LIVE_SERVER_URL = 'https://stirps-production.up.railway.app'
+export const ENV_SERVER_URL = process.env.EXPO_PUBLIC_API_URL || LIVE_SERVER_URL
 export const ENV_SOLANA_RPC = process.env.EXPO_PUBLIC_SOLANA_RPC || 'https://api.devnet.solana.com'
 
 /** What the app knows about the connected wallet's phone. */
@@ -73,7 +75,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     void (async () => {
       try {
         const [url, code] = await Promise.all([AsyncStorage.getItem(KEY_SERVER), AsyncStorage.getItem(KEY_JUDGE)])
-        if (url) setServerUrlState(url)
+        // An http://127.0.0.1 address saved for USB testing can't work in this HTTPS-only build: drop it.
+        if (url && /^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(url)) await AsyncStorage.removeItem(KEY_SERVER)
+        else if (url) setServerUrlState(url)
         if (code) setJudgeCodeState(code)
       } catch {
         // Storage unavailable: keep defaults.
@@ -85,7 +89,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       return createApi({ baseUrl: serverUrl })
     } catch {
-      return createApi({ baseUrl: DEFAULT_SERVER_URL })
+      return createApi({ baseUrl: ENV_SERVER_URL })
     }
   }, [serverUrl])
 

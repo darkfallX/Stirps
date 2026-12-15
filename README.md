@@ -36,16 +36,14 @@ Built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track. Nativ
 | File | `app/android/app/build/outputs/apk/release/app-release.apk` (built locally; not committed) |
 | Download | **Pending:** the GitHub Release link goes here once the repo is published |
 | ABI | `arm64-v8a` (Solana Seeker and modern 64-bit Android phones; not x86 emulators) |
-| Size | 46,281,458 bytes (44.1 MiB) |
-| SHA-256 | `ab1f2bf3b417ed824f7dd969d7f75ccb878e58105ad6a09bd26c57d3baa6d62f` |
+| Size | 46,281,874 bytes (44.1 MiB) |
+| SHA-256 | `ff64871a4d787d2d9f95bf90d9501f79de9252e6fc7b756fabb5ad0aa85e018b` |
 | Signature | `apksigner verify`: Verifies (v2), Android **debug** certificate. Fine for sideloading; the dApp Store needs a release key. |
 | Network | Devnet (program, RPC, passes). SGT and `.skr` checks read mainnet. |
 
 **1. Install:** `adb install app-release.apk`, or open the file on the phone.
 
-**2. Point the app at a Stirps server.** Live prices, the Sniper Board, the Seeker check and passes all come from the server. The app never holds an API key. Either:
-- USB: run the server on your computer, then `adb reverse tcp:8787 tcp:8787` (the app's default is `http://127.0.0.1:8787`), or
-- Profile, Server: paste a reachable server URL and tap **Test connection**.
+**2. Server:** nothing to set up. The app talks to the live Stirps server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data, with no USB and no local server. Live prices, the Sniper Board, the Seeker check and passes all come from there. The app never holds an API key, and the build only connects over HTTPS. To use your own deployment of `server/`, use Profile, Server: paste its `https://` URL and tap **Test connection**.
 
 **3. Try the three modes:**
 - **Seeker owner:** connect the wallet (Mobile Wallet Adapter / Seed Vault). Profile shows **Seeker #N**, from the real mainnet SGT, and your `.skr` Seeker ID if you set one. Open the live launch **Stirps Root (ROOT)**, pick a level, read exactly what you will sign, confirm in the wallet, and get a receipt with an Explorer link. Then tap **Try a second commit**: the program refuses it, and the failed transaction lands on chain with its own Explorer link.
@@ -185,16 +183,14 @@ On **Windows**, reanimated's C++ object paths pass 260 characters, and the SDK's
 **Verified:**
 - the program on devnet, including the full lifecycle and the real Raydium pool;
 - every test suite above;
+- the live HTTPS server (`https://stirps-production.up.railway.app`: CoinGecko configured, the persistent pass signer `3Y47L6FC…w8C3`);
 - the signed release APK, with the widget compiled in and no secrets inside;
 - the git history, with no secrets in any object.
 
 **Not done yet:**
-- **No real phone yet.** The APK has not been installed and run on a Seeker or another Android phone, so no screen has been seen on a device.
+- **Not yet run on a Seeker.** On a non-Seeker Android phone (Xiaomi, Android 14) it installs and runs with no crashes, and the widget registers. A commit and Seed Vault signing on a real Seeker haven't been recorded yet.
 - **No demo video.**
-- **The server is not on a public HTTPS host.** A judge's phone can't reach `127.0.0.1`, so prices, passes and the Sniper Board need the server deployed somewhere public.
-- **Placeholder wallet identity:** the app identifies itself to wallets as `https://stirps.app`, a domain not owned yet. It must become the real deployed domain.
 - **No release keystore.** The APK is debug-signed; the dApp Store needs a release key.
-- **Release builds allow plain HTTP** (`usesCleartextTraffic`), for local testing over `adb reverse`. This should be turned off once the server has HTTPS.
 - **`.skr` covers main domains only.** Names a wallet owns but never set as main don't show.
 - **`fail_stuck_launch` is on chain only.** It is permissionless and tested on the validator, but the app has no button for it yet.
 - **The second-commit demo needs the wallet's cooperation.** It asks the wallet to sign only (`signTransactions`) and sends with preflight off, so the refusal lands on chain. Some wallets refuse to sign a transaction their simulation says will fail. This hasn't been tried with the Seed Vault wallet on a device. If it refuses, the app still shows the refusal, but without an on-chain transaction to open.
