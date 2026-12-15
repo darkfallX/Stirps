@@ -47,8 +47,8 @@ Starting from the official Solana Mobile Expo template, Stirps ships native Andr
 <p align="center">
   <img src="assets/screenshots/launches.png" width="205" alt="Stirps Launches screen" />
   <img src="assets/screenshots/sniper-board.png" width="205" alt="Stirps Sniper Board" />
+  <img src="assets/screenshots/sniper-receipt.png" width="205" alt="Stirps Sniper Receipt first-minute breakdown" />
   <img src="assets/screenshots/pool-verified.png" width="205" alt="Verified Raydium CPMM pool with 0 LP supply" />
-  <img src="assets/screenshots/create-launch.png" width="205" alt="Create a Launch with CoinGecko comparables" />
 </p>
 
 ---
@@ -102,7 +102,7 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
    - **Phantom:** Settings -> Developer Settings -> Testnet Mode -> **Devnet**.
 3. **Choose your mode:**
    - **Seeker owner:** Tap **Profile -> Connect wallet**. Stirps reads your real mainnet Seeker Genesis Token and shows **`Seeker #N`** (plus your `.skr` Seeker ID if set).
-   - **Judge without a Seeker:** Tap **Profile -> Judge pass** and enter any of the verified devnet codes below (a clear `"Judge pass · devnet · not a Seeker"` banner stays visible so devnet testing is always unmistakable):
+   - **Judge without a Seeker:** Tap **Profile -> Judge pass** and pick any devnet code below at random (the `"Judge pass · devnet · not a Seeker"` label stays visible on Profile and the commit confirmation sheet):
 
      | Devnet judge codes | |
      |---|---|
@@ -112,7 +112,7 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
      | `judge-StirpsDemo04` | `judge-StirpsDemo10` |
      | `judge-StirpsDemo05` | `judge-StirpsDemo12` |
 
-     *Devnet only. Never works on mainnet. Each code acts as one phone per launch.*
+     *Devnet only. Never works on mainnet. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry.*
    - **Watch mode:** Browse every launch, the Sniper Board, and live coin/pool pages without connecting a wallet.
 4. **Get free Devnet SOL in one tap:** On **Profile** (or on a live launch when your balance is low), tap **`Get 0.15 devnet SOL`** to fund your wallet directly from Stirps' built-in devnet faucet *(or use [faucet.solana.com](https://faucet.solana.com))*.
 5. **Commit & verify anti-sybil protection:**
@@ -122,15 +122,9 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 
 ---
 
-## CoinGecko Data at Work
+## How CoinGecko API is Used
 
 All CoinGecko Pro API calls run through the Stirps backend (`server/src/coingecko.ts`) with SQLite caching, in-flight request deduplication, rate limiting, and stale-cache fallback. **No API key ever enters the mobile app, APK, or git history.** Every surface powered by CoinGecko displays **"Data by CoinGecko API"**.
-
-<p align="center">
-  <img src="assets/screenshots/sniper-board.png" width="230" alt="Sniper Board live CoinGecko feed" />
-  <img src="assets/screenshots/sniper-receipt.png" width="230" alt="Sniper Receipt first-minute breakdown" />
-  <img src="assets/screenshots/create-launch.png" width="230" alt="Create Launch CoinGecko comparables" />
-</p>
 
 | Product Surface | What It Shows Users | CoinGecko Pro Endpoints |
 |---|---|---|
@@ -142,7 +136,7 @@ All CoinGecko Pro API calls run through the Stirps backend (`server/src/coingeck
 
 ---
 
-## Solana Mobile Integration
+## How Solana Mobile is Used
 
 - **Official Solana Mobile Template:** Built from `solana-mobile/templates` (`mobile/expo-kit-anchor`, Expo 58, React Native 0.88 New Architecture).
 - **Mobile Wallet Adapter & Seed Vault:** Uses `@wallet-ui/react-native-kit` for wallet connect, Sign-In With Solana (SIWS), and legacy transaction signing with fingerprint confirmation on Seeker.

@@ -43,9 +43,9 @@ Everything in this hackathon build runs on **Solana Devnet** (free test SOL, zer
 2. Tap **Connect wallet**, pick your wallet (Seed Vault, Solflare, or Phantom), and approve the connection.
 3. Look at the **Seeker status** card:
    - **If you are on a real Solana Seeker:** Stirps reads your real mainnet **Seeker Genesis Token** automatically and displays **`Seeker #N`** (plus your `.skr` Seeker ID if your wallet has one). You are ready to commit as a verified Seeker.
-   - **If you are testing on a regular Android phone or emulator:** Stirps honestly tells you **`No Seeker Genesis Token found on mainnet`**. Scroll one card down to **Judge pass**, type any unused devnet code below, and tap **Use judge pass**:
+   - **If you are testing on a regular Android phone or emulator:** Stirps honestly tells you **`No Seeker Genesis Token found on mainnet`**. Scroll one card down to **Judge pass**, pick any devnet code below at random, and tap **Use judge pass**:
 
-     | Unused Devnet Judge Codes | |
+     | Devnet Judge Codes | |
      |---|---|
      | `judge-StirpsDemo01` | `judge-StirpsDemo07` |
      | `judge-StirpsDemo02` | `judge-StirpsDemo08` |
@@ -53,7 +53,7 @@ Everything in this hackathon build runs on **Solana Devnet** (free test SOL, zer
      | `judge-StirpsDemo04` | `judge-StirpsDemo10` |
      | `judge-StirpsDemo05` | `judge-StirpsDemo12` |
 
-     *Note: Judge codes work on devnet only and are compiled out of the mainnet program completely. Each code acts as one phone per launch.*
+     *Note: Judge codes work on devnet only and are compiled out of the mainnet program completely. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry.*
 
 4. **Fund your devnet wallet in one tap:** right inside the **Wallet** card on **Profile**, tap **`Get 0.15 devnet SOL`**. Wait ~3 seconds and your devnet balance updates to `0.15 SOL` automatically (no external faucet needed).
 
