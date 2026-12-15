@@ -407,7 +407,7 @@ function FailureCard({ f, onDismiss }: { f: ActionFailure; onDismiss: () => void
       title={title}
       right={
         <Pill
-          label={f.kind === 'cancelled' ? 'Cancelled' : 'Refused'}
+          label={f.kind === 'cancelled' ? 'Cancelled' : f.onChain ? 'Refused' : 'Error'}
           tone={f.kind === 'cancelled' ? 'neutral' : 'error'}
         />
       }
@@ -861,12 +861,9 @@ function CommitSheet({
                 mono={false}
               />
               <KeyValue k="Sent to" v="Program SOL vault" mono={false} />
-              <KeyValue
-                k="Rent and fee"
-                v={rent !== null ? `${formatSol(rent + COMMIT_FEE, 6)} · rent comes back` : '--'}
-              />
+              <KeyValue k="Rent + fee" v={rent !== null ? formatSol(rent + COMMIT_FEE, 6) : '--'} />
               <Text style={[type.small, { marginTop: space.xs }]}>
-                USD at today&apos;s SOL price · Data by CoinGecko API
+                Account rent comes back after claim · USD at today&apos;s SOL price · Data by CoinGecko API
               </Text>
             </View>
           ) : null}

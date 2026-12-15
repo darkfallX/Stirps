@@ -27,8 +27,8 @@ void SplashScreen.preventAutoHideAsync().catch(() => {})
 const cluster = createSolanaDevnet({ url: ENV_SOLANA_RPC })
 export const identity: AppIdentity = {
   name: 'Stirps',
-  uri: 'https://stirps-production.up.railway.app',
-  icon: 'favicon.png',
+  uri: 'https://github.com/darkfallX/Stirps',
+  icon: '/darkfallX/Stirps/raw/main/app/assets/images/favicon.png',
 }
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000 } } })
 

@@ -119,7 +119,13 @@ export function siwsMessage(p: { domain: string; wallet: string; nonce: string; 
   ].join('\n');
 }
 
-export function createChallenge(db: Db, wallet: string, now: number, cluster: Cluster, domain = 'stirps.app') {
+export function createChallenge(
+  db: Db,
+  wallet: string,
+  now: number,
+  cluster: Cluster,
+  domain = 'github.com/darkfallX/Stirps',
+) {
   decodePubkey(wallet);
   const nonce = randomBytes(32).toString('hex');
   const expiresAt = now + CHALLENGE_TTL_MS;

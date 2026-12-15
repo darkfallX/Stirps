@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { KeyboardAvoidingView, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useSession } from '../../state/session'
@@ -39,6 +39,17 @@ export function Screen({
   topInset?: boolean
 }) {
   const { mode } = useSession()
+  const [pulling, setPulling] = useState(false)
+  useEffect(() => {
+    if (!pulling || refreshing) return
+    const t = setTimeout(() => setPulling(false), 300)
+    return () => clearTimeout(t)
+  }, [pulling, refreshing])
+  const handleRefresh = useCallback(() => {
+    if (!onRefresh) return
+    setPulling(true)
+    onRefresh()
+  }, [onRefresh])
   const head = (
     <View style={styles.head}>
       <View style={{ flex: 1 }}>
@@ -76,8 +87,8 @@ export function Screen({
             refreshControl={
               onRefresh ? (
                 <RefreshControl
-                  refreshing={!!refreshing}
-                  onRefresh={onRefresh}
+                  refreshing={pulling}
+                  onRefresh={handleRefresh}
                   tintColor={color.ink}
                   colors={[color.ink]}
                 />
