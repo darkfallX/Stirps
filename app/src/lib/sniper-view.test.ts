@@ -187,3 +187,13 @@ test('counts are singular at exactly 1', async () => {
   assert.equal(countNoun(1204, 'wallet', 'wallets'), '1,204 wallets')
   assert.equal(countNoun(null, 'buy', 'buys'), '-- buys')
 })
+
+test('dex ids become readable venue names', async () => {
+  const { dexLabel } = await import('./sniper-view.ts')
+  assert.equal(dexLabel('pumpswap'), 'PumpSwap')
+  assert.equal(dexLabel('pump-fun'), 'Pump.fun')
+  assert.equal(dexLabel('raydium-launchlab'), 'LaunchLab')
+  assert.equal(dexLabel('some-new_dex'), 'Some New Dex')
+  assert.equal(dexLabel(null), null)
+  assert.equal(dexLabel(''), null)
+})

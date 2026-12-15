@@ -15,7 +15,9 @@ export function SpeedBar({ receipt, caption = true }: { receipt: SniperReceipt; 
     return (
       <View>
         <View style={[styles.track, { backgroundColor: color.bgWash }]} />
-        <Text style={[type.small, { marginTop: space.xs }]}>First trade not reached yet</Text>
+        <Text style={[type.small, { marginTop: space.xs }]}>
+          {caption ? 'First trade not reached yet' : 'First trade pending'}
+        </Text>
       </View>
     )
   }
@@ -31,7 +33,8 @@ export function SpeedBar({ receipt, caption = true }: { receipt: SniperReceipt; 
   )
 }
 
-export function SpeedBarLegend() {
+/** `compact`: one-line labels for the list; the receipt keeps the full wording. `right`: e.g. a count, right-aligned. */
+export function SpeedBarLegend({ compact = false, right }: { compact?: boolean; right?: string } = {}) {
   const item = (c: string, label: string) => (
     <View style={styles.legendItem}>
       <View style={[styles.swatch, { backgroundColor: c }]} />
@@ -40,9 +43,10 @@ export function SpeedBarLegend() {
   )
   return (
     <View style={styles.legend}>
-      {item(color.ink, 'Launch block')}
-      {item(color.grey, 'Rest of first 2 s')}
-      {item(color.line, 'Rest of first minute')}
+      {item(color.ink, compact ? 'Block 0' : 'Launch block')}
+      {item(color.grey, compact ? 'First 2 s' : 'Rest of first 2 s')}
+      {item(color.line, compact ? 'First min' : 'Rest of first minute')}
+      {right ? <Text style={[type.small, { marginLeft: 'auto' }]}>{right}</Text> : null}
     </View>
   )
 }

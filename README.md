@@ -36,8 +36,8 @@ Built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track. Nativ
 | File | `app/android/app/build/outputs/apk/release/app-release.apk` (built locally; not committed) |
 | Download | **Pending:** the GitHub Release link goes here once the repo is published |
 | ABI | `arm64-v8a` (Solana Seeker and modern 64-bit Android phones; not x86 emulators) |
-| Size | 46,281,874 bytes (44.1 MiB) |
-| SHA-256 | `ff64871a4d787d2d9f95bf90d9501f79de9252e6fc7b756fabb5ad0aa85e018b` |
+| Size | 46,282,262 bytes (44.1 MiB) |
+| SHA-256 | `a22488dd3d73a32d1efc83bda81b6d805b181bb8dda3e37b0c5f6fa9f7263961` |
 | Signature | `apksigner verify`: Verifies (v2), Android **debug** certificate. Fine for sideloading; the dApp Store needs a release key. |
 | Network | Devnet (program, RPC, passes). SGT and `.skr` checks read mainnet. |
 

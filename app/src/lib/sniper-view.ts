@@ -166,3 +166,26 @@ export function countNoun(n: number | null | undefined, one: string, many: strin
   if (n === null || n === undefined || !Number.isFinite(n)) return `-- ${many}`
   return `${formatCount(n)} ${n === 1 ? one : many}`
 }
+
+const DEX_NAMES: Record<string, string> = {
+  pumpswap: 'PumpSwap',
+  'pump-fun': 'Pump.fun',
+  'raydium-launchlab': 'LaunchLab',
+  'raydium-cpmm': 'Raydium',
+  raydium: 'Raydium',
+  meteora: 'Meteora',
+  'meteora-damm-v2': 'Meteora',
+  orca: 'Orca',
+}
+
+/** A readable venue name from CoinGecko's dex id ("pumpswap" to "PumpSwap"); null when unknown. */
+export function dexLabel(dex: string | null | undefined): string | null {
+  if (!dex) return null
+  const k = dex.toLowerCase()
+  if (DEX_NAMES[k]) return DEX_NAMES[k] as string
+  return k
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((w) => w[0]!.toUpperCase() + w.slice(1))
+    .join(' ')
+}

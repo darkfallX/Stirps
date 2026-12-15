@@ -8,8 +8,8 @@ import { Segmented } from '../../components/ui/Segmented'
 import { Screen } from '../../components/ui/Screen'
 import { Card, EmptyState, ErrorCard, Pill, Skeleton } from '../../components/ui/primitives'
 import { ApiError, errorMessage, type SniperReceipt } from '../../lib/api'
-import { formatAgo, formatCount, formatPct, formatUsd, truncateAddress } from '../../lib/format'
-import { changeTone, type SniperFilter, sortReceipts } from '../../lib/sniper-view'
+import { formatAgo, formatCount, formatPct, truncateAddress } from '../../lib/format'
+import { changeTone, dexLabel, type SniperFilter, sortReceipts } from '../../lib/sniper-view'
 import { useRefreshSniperBoard, useSniperBoard } from '../../state/queries'
 import { useNow } from '../../theme/motion'
 import { color, radius, space, type } from '../../theme/tokens'
@@ -103,9 +103,6 @@ export default function SniperScreen() {
               sub="first minute"
             />
           </StatTiles>
-          <Text style={type.small}>
-            {formatCount(q.data.summary.completeReceipts)} launches · first-minute buy share
-          </Text>
           <View
             style={styles.strip}
             accessible
@@ -118,7 +115,7 @@ export default function SniperScreen() {
           </View>
 
           <Segmented options={FILTERS} value={filter} onChange={setFilter} />
-          <SpeedBarLegend />
+          <SpeedBarLegend compact right={`${formatCount(q.data.summary.completeReceipts)} launches`} />
           {list.length === 0 ? (
             <Card>
               <Text style={type.label}>
@@ -140,10 +137,15 @@ export default function SniperScreen() {
   )
 }
 
+/**
+ * Four rows, built to be scanned: name and change; venue and age; the speed
+ * bar; launch-block and top-3 shares. Everything else lives on the receipt.
+ */
 function ReceiptCard({ r, nowMs }: { r: SniperReceipt; nowMs: number }) {
   const router = useRouter()
   const title = r.name ?? (r.baseToken ? truncateAddress(r.baseToken, 4, 4) : truncateAddress(r.pool, 4, 4))
   const ch = changeTone(r.changeSinceFirstTradePct)
+  const meta = [dexLabel(r.dex), r.poolCreatedAt ? formatAgo(r.poolCreatedAt, nowMs) : null].filter(Boolean).join(' · ')
   return (
     <PressableScale
       onPress={() => router.push({ pathname: '/sniper/[pool]', params: { pool: r.pool } })}
@@ -151,40 +153,33 @@ function ReceiptCard({ r, nowMs }: { r: SniperReceipt; nowMs: number }) {
       accessibilityLabel={`${title}, Sniper receipt`}
     >
       <Card>
-        <View style={styles.head}>
+        <View style={styles.row}>
           <Text style={[type.cardTitle, { flex: 1 }]} numberOfLines={1}>
             {title}
           </Text>
-          <View style={styles.pills}>
-            {r.dex ? <Pill label={r.dex} /> : null}
-            {r.graduated === true ? <Pill label="Graduated" tone="up" /> : null}
-          </View>
+          {r.reachedFirstTrade && ch.text !== '--' ? (
+            <Text style={[type.amount, { color: ch.tone === 'up' ? color.up : color.ink }]}>{ch.text}</Text>
+          ) : null}
         </View>
-        {/* Its own full-width line, so the pills can never squeeze "opened 2m ago". */}
-        <Text style={[type.small, styles.meta]} numberOfLines={1}>
-          {[r.symbol, r.poolCreatedAt ? `opened ${formatAgo(r.poolCreatedAt, nowMs)}` : null]
-            .filter(Boolean)
-            .join(' · ')}
-        </Text>
+        <View style={[styles.row, styles.meta]}>
+          <Text style={[type.small, { flex: 1 }]} numberOfLines={1}>
+            {meta}
+          </Text>
+          {r.graduated === true ? <Pill label="Graduated" tone="up" /> : null}
+        </View>
 
-        <SpeedBar receipt={r} />
+        <SpeedBar receipt={r} caption={false} />
 
         {r.reachedFirstTrade ? (
-          <View style={styles.perf}>
-            <View style={{ flex: 1 }}>
-              <Text style={type.small}>First trade · now</Text>
-              <Text style={type.amount} numberOfLines={1}>
-                {formatUsd(r.initialPriceUsd)} · {formatUsd(r.currentPriceUsd)}
-              </Text>
-            </View>
-            <Text style={[type.amount, { color: ch.tone === 'up' ? color.up : color.ink }]}>{ch.text}</Text>
+          <View style={styles.stats}>
+            <Text style={type.small} numberOfLines={1}>
+              <Text style={type.amount}>{formatPct(r.firstBlock?.sharePct, { decimals: 1 })}</Text> launch block
+            </Text>
+            <Text style={type.small} numberOfLines={1}>
+              <Text style={type.amount}>{formatPct(r.first60s.top3SharePct, { decimals: 1 })}</Text> top 3
+            </Text>
           </View>
         ) : null}
-        <View style={styles.stats}>
-          <Text style={type.mono}>Liq {formatUsd(r.liquidityUsd, { compact: true })}</Text>
-          <Text style={type.mono}>Vol 24h {formatUsd(r.volume24hUsd, { compact: true })}</Text>
-          <Text style={type.mono}>{r.holders !== null ? `${formatCount(r.holders)} holders` : '-- holders'}</Text>
-        </View>
       </Card>
     </PressableScale>
   )
@@ -193,11 +188,16 @@ function ReceiptCard({ r, nowMs }: { r: SniperReceipt; nowMs: number }) {
 function ReceiptSkeleton() {
   return (
     <Card>
-      <Skeleton width={160} height={16} />
-      <Skeleton width={90} height={12} style={{ marginTop: space.xs }} />
-      <Skeleton width={'100%'} height={8} radius={4} style={{ marginTop: space.md }} />
-      <Skeleton width={'80%'} height={12} style={{ marginTop: space.xs }} />
-      <Skeleton width={'100%'} height={32} style={{ marginTop: space.md }} />
+      <View style={styles.row}>
+        <Skeleton width={150} height={16} />
+        <Skeleton width={48} height={16} />
+      </View>
+      <Skeleton width={110} height={12} style={{ marginTop: space.xs, marginBottom: space.md }} />
+      <Skeleton width={'100%'} height={8} radius={4} />
+      <View style={[styles.row, { marginTop: space.md }]}>
+        <Skeleton width={110} height={14} />
+        <Skeleton width={80} height={14} />
+      </View>
     </Card>
   )
 }
@@ -212,9 +212,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.surface,
   },
   strip: { backgroundColor: color.ink, borderRadius: radius.tile, padding: 14 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  meta: { fontFamily: 'JetBrainsMono_500Medium', marginTop: 2, marginBottom: space.md },
-  pills: { flexDirection: 'row', gap: 6, flexShrink: 0 },
-  perf: { flexDirection: 'row', alignItems: 'flex-end', marginTop: space.md, gap: space.sm },
-  stats: { flexDirection: 'row', justifyContent: 'space-between', marginTop: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  meta: { marginTop: 2, marginBottom: space.md, minHeight: 22 },
+  stats: { flexDirection: 'row', justifyContent: 'space-between', marginTop: space.md },
 })
