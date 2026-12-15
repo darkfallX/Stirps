@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { color, radius, type } from '../theme/tokens'
 
-/** The product in one line, white on ink. Shared by Launches and the Sniper Board. */
+/** The product in one line, white on ink, at the top of Launches. */
 export function StirpsStrip() {
   return (
     <View

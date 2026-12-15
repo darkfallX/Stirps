@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { StatTile, StatTiles, StatTilesSkeleton } from './StatTile'
-import { Button, Card, Divider } from './ui/primitives'
+import { Button, Card } from './ui/primitives'
 import { errorMessage } from '../lib/api'
 import { fdvComparison, summarizeComparables } from '../lib/create-launch-view'
 import { formatAgo, formatUsd } from '../lib/format'
@@ -13,7 +12,6 @@ import { color, space, type } from '../theme/tokens'
 export function ComparablesCard({ impliedFdvUsd }: { impliedFdvUsd: number | null }) {
   const q = useComparables()
   const now = useNow()
-  const [open, setOpen] = useState(false)
 
   if (q.isPending) {
     return (
@@ -49,40 +47,6 @@ export function ComparablesCard({ impliedFdvUsd }: { impliedFdvUsd: number | nul
             (impliedFdvUsd === null ? 'Fill in supply and price to see your FDV' : 'No comparable FDV to compare with')}
         </Text>
       </View>
-      {s.sample.length > 0 ? (
-        <Pressable
-          onPress={() => setOpen((o) => !o)}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
-          hitSlop={8}
-          style={{ marginTop: space.sm }}
-        >
-          <Text style={[type.body, { textDecorationLine: 'underline' }]}>
-            {open ? 'Hide recent launches' : `Show ${s.sample.length} recent launches`}
-          </Text>
-        </Pressable>
-      ) : null}
-      {open
-        ? s.sample.map((p, i) => (
-            <View key={p.address ?? i}>
-              {i > 0 ? <Divider /> : null}
-              <View style={styles.row}>
-                <View style={{ flex: 1 }}>
-                  <Text style={type.body} numberOfLines={1}>
-                    {p.name ?? 'Unnamed pool'}
-                  </Text>
-                  <Text style={type.small}>
-                    {[p.dex, p.source === 'new' ? 'new' : 'trending'].filter(Boolean).join(' · ')}
-                  </Text>
-                </View>
-                <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={type.amount}>FDV {formatUsd(p.fdvUsd, { compact: true })}</Text>
-                  <Text style={type.small}>Liq {formatUsd(p.liquidityUsd, { compact: true })}</Text>
-                </View>
-              </View>
-            </View>
-          ))
-        : null}
       <Text style={[type.small, { color: color.grey, marginTop: space.sm }]}>
         {q.data.attribution} · {q.data.stale ? 'cached · ' : ''}updated {formatAgo(q.data.fetchedAt, now)}
       </Text>
@@ -100,5 +64,4 @@ const styles = StyleSheet.create({
     borderColor: color.line,
     gap: 2,
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 48 },
 })

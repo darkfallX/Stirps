@@ -35,8 +35,8 @@ Built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko D
 
 | APK | For | Size | SHA-256 |
 |---|---|---|---|
-| `stirps-arm64-v8a.apk` | Solana Seeker and 64-bit Android phones | 46,287,470 bytes (44.1 MiB) | `bdaad220d952c9589cfac4fd9b1abd6eaba10a89ea6d5b3c07565b77d7c9931a` |
-| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,879,413 bytes (45.7 MiB) | `deff15df52c1e90850a1f73dd60d6f5f0be401b410fb4f33d847e8ee410ab01e` |
+| `stirps-arm64-v8a.apk` | Solana Seeker and 64-bit Android phones | 46,286,222 bytes (44.1 MiB) | `97a969a07d60d8ec134b6d8c2eeee251f20762a49d8d4965dd202e4c7f8efe6f` |
+| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,878,165 bytes (45.7 MiB) | `6d63b19efa939206dfebd2dafc0b7600db4ed91441f5571c0cd3b75be0dba0e5` |
 
 | | |
 |---|---|
@@ -47,7 +47,7 @@ Built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko D
 
 **1. Install:** on a phone, `adb install stirps-arm64-v8a.apk` or open the file on the phone. On an x86_64 Android emulator, `adb install stirps-x86_64.apk` or drag the file onto the emulator window.
 
-**2. Server:** nothing to set up. The app talks to the live Stirps server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data, with no USB and no local server. Live prices, the Sniper Board, the Seeker check and passes all come from there. The app never holds an API key, and the build only connects over HTTPS. To use your own deployment of `server/`, use Profile, Server: paste its `https://` URL and tap **Test connection**.
+**2. Server:** nothing to set up. The app talks to the live Stirps server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data, with no USB and no local server. Live prices, the Sniper Board, the Seeker check and passes all come from there. The app never holds an API key, and the build only connects over HTTPS. To use your own deployment of `server/`, open Profile -> Developer: paste its `https://` URL and tap **Test connection**.
 
 **3. Try the three modes:**
 - **Seeker owner:** connect the wallet (Mobile Wallet Adapter / Seed Vault). Profile shows **Seeker #N**, from the real mainnet SGT, and your `.skr` Seeker ID if you set one. Open the live launch **Stirps Fair (FAIR)** (open through Dec 31), pick a level, read exactly what you will sign, confirm in the wallet, and get a receipt with an Explorer link. Then tap **Try a second commit**: the program refuses it, and the failed transaction lands on chain with its own Explorer link.
@@ -55,9 +55,11 @@ Built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko D
 
   | Devnet judge codes | |
   |---|---|
-  | `judge-StirpsDemo01` | `judge-StirpsDemo04` |
-  | `judge-StirpsDemo02` | `judge-StirpsDemo05` |
-  | `judge-StirpsDemo03` | `judge-StirpsDemo06` |
+  | `judge-StirpsDemo01` | `judge-StirpsDemo06` |
+  | `judge-StirpsDemo02` | `judge-StirpsDemo07` |
+  | `judge-StirpsDemo03` | `judge-StirpsDemo08` |
+  | `judge-StirpsDemo04` | `judge-StirpsDemo09` |
+  | `judge-StirpsDemo05` | `judge-StirpsDemo10` |
 
   They are devnet only and never work on mainnet. Each code acts as one phone per launch: pick one, commit on **Stirps Fair (FAIR)** (open through Dec 31), then tap **Try a second commit** to see the same code refused on chain.
 - **Watch mode:** any wallet without an SGT, or no wallet at all. Browse launches, the Sniper Board and coin pages; committing is locked with a plain explanation.

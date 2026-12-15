@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { SpeedBar, SpeedBarLegend } from '../../components/SpeedBar'
 import { StatTile, StatTiles, StatTilesSkeleton } from '../../components/StatTile'
-import { StirpsStrip } from '../../components/StirpsStrip'
 import { PressableScale } from '../../components/ui/PressableScale'
 import { Segmented } from '../../components/ui/Segmented'
 import { Screen } from '../../components/ui/Screen'
@@ -107,7 +106,6 @@ export default function SniperScreen() {
           <Text style={type.small}>
             Median share of first-minute buying taken in the opening seconds, before people can react.
           </Text>
-          <StirpsStrip />
 
           <Segmented options={FILTERS} value={filter} onChange={setFilter} />
           <SpeedBarLegend compact right={`${formatCount(q.data.summary.completeReceipts)} launches`} />
