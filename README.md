@@ -33,17 +33,19 @@ Built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko D
 
 ## Install and test the APK
 
+| APK | For | Size | SHA-256 |
+|---|---|---|---|
+| `stirps-arm64-v8a.apk` | Solana Seeker and 64-bit Android phones | 46,287,470 bytes (44.1 MiB) | `bdaad220d952c9589cfac4fd9b1abd6eaba10a89ea6d5b3c07565b77d7c9931a` |
+| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,879,413 bytes (45.7 MiB) | `deff15df52c1e90850a1f73dd60d6f5f0be401b410fb4f33d847e8ee410ab01e` |
+
 | | |
 |---|---|
-| File | `app/android/app/build/outputs/apk/release/app-release.apk` (built locally; not committed) |
 | Download | **Pending:** the GitHub Release link goes here once the repo is published |
-| ABI | `arm64-v8a` (Solana Seeker and modern 64-bit Android phones; not x86 emulators) |
-| Size | 46,282,262 bytes (44.1 MiB) |
-| SHA-256 | `a22488dd3d73a32d1efc83bda81b6d805b181bb8dda3e37b0c5f6fa9f7263961` |
-| Signature | `apksigner verify`: Verifies (v2), Android **debug** certificate. Fine for sideloading; the dApp Store needs a release key. |
+| Built from | `app/android/app/build/outputs/apk/release/` (built locally; not committed) |
+| Signature | `apksigner verify`: both verify (v2), Android **debug** certificate. Fine for sideloading; the dApp Store needs a release key. |
 | Network | Devnet (program, RPC, passes). SGT and `.skr` checks read mainnet. |
 
-**1. Install:** `adb install app-release.apk`, or open the file on the phone.
+**1. Install:** on a phone, `adb install stirps-arm64-v8a.apk` or open the file on the phone. On an x86_64 Android emulator, `adb install stirps-x86_64.apk` or drag the file onto the emulator window.
 
 **2. Server:** nothing to set up. The app talks to the live Stirps server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data, with no USB and no local server. Live prices, the Sniper Board, the Seeker check and passes all come from there. The app never holds an API key, and the build only connects over HTTPS. To use your own deployment of `server/`, use Profile, Server: paste its `https://` URL and tap **Test connection**.
 
@@ -185,8 +187,11 @@ node anchor/scripts/create-open-launch.mjs      # add FAIR, open through Dec 31 
 
 ```bash
 cd app && npx expo prebuild --platform android
-cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon   # phones
+./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon                  # emulators
 ```
+
+Each build replaces the APK in `app/build/outputs/apk/release/`, so copy the first one somewhere else before building the second.
 
 On **Windows**, reanimated's C++ object paths pass 260 characters, and the SDK's CMake 3.22.1 ships a ninja (1.10.2) that isn't long-path aware. Point `cmake.dir` in `app/android/local.properties` at a CMake 3.22.1 copy that has the official ninja **1.12.1**, and set Windows `LongPathsEnabled=1`.
 
