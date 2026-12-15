@@ -46,11 +46,22 @@ Built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track. Nativ
 **2. Server:** nothing to set up. The app talks to the live Stirps server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data, with no USB and no local server. Live prices, the Sniper Board, the Seeker check and passes all come from there. The app never holds an API key, and the build only connects over HTTPS. To use your own deployment of `server/`, use Profile, Server: paste its `https://` URL and tap **Test connection**.
 
 **3. Try the three modes:**
-- **Seeker owner:** connect the wallet (Mobile Wallet Adapter / Seed Vault). Profile shows **Seeker #N**, from the real mainnet SGT, and your `.skr` Seeker ID if you set one. Open the live launch **Stirps Root (ROOT)**, pick a level, read exactly what you will sign, confirm in the wallet, and get a receipt with an Explorer link. Then tap **Try a second commit**: the program refuses it, and the failed transaction lands on chain with its own Explorer link.
-- **Judge without a Seeker:** Profile, Judge pass: enter the code you were given. A loud "Judge pass · devnet · not a Seeker" banner stays on screen. Commits work on devnet only, and each code is one "phone" per launch, refused on chain the second time.
+- **Seeker owner:** connect the wallet (Mobile Wallet Adapter / Seed Vault). Profile shows **Seeker #N**, from the real mainnet SGT, and your `.skr` Seeker ID if you set one. Open the live launch **Stirps Fair (FAIR)** (open through Dec 31), pick a level, read exactly what you will sign, confirm in the wallet, and get a receipt with an Explorer link. Then tap **Try a second commit**: the program refuses it, and the failed transaction lands on chain with its own Explorer link.
+- **Judge without a Seeker:** Profile, Judge pass: enter one of these codes. A loud "Judge pass · devnet · not a Seeker" banner stays on screen.
+
+  | Devnet judge codes |
+  |---|
+  | `judge-StirpsDemo01` |
+  | `judge-StirpsDemo02` |
+  | `judge-StirpsDemo03` |
+  | `judge-StirpsDemo04` |
+  | `judge-StirpsDemo05` |
+  | `judge-StirpsDemo06` |
+
+  They are devnet only and never work on mainnet. Each code acts as one phone per launch: pick one, commit on **Stirps Fair (FAIR)** (open through Dec 31), then tap **Try a second commit** to see the same code refused on chain.
 - **Watch mode:** any wallet without an SGT, or no wallet at all. Browse launches, the Sniper Board and coin pages; committing is locked with a plain explanation.
 
-You need devnet SOL in the wallet to commit. Level 1/10 of ROOT is 0.01 SOL, plus about 0.00067 SOL of rent, which comes back.
+You need devnet SOL in the wallet to commit. Level 1/10 of FAIR is 0.01 SOL, plus about 0.00067 SOL of rent, which comes back.
 
 ---
 
@@ -105,6 +116,7 @@ SGTs exist **only on mainnet**, and the program runs on **devnet** for testing. 
 | Program (SBPF v3) | [`muLcbAs1ruk4S1UE8quDTQ2GY4SckAqof62XSzP5Umy`](https://explorer.solana.com/address/muLcbAs1ruk4S1UE8quDTQ2GY4SckAqof62XSzP5Umy?cluster=devnet) |
 | Config PDA | `8ZZCNi3qzXnEV6H7TNow6CGqc7u3YbVp5z6uy8cs776o` |
 | Pass signer | `3Y47L6FCtaxbBrodh8GDCAUypePeDSYZJKSpQ1mrw8C3` |
+| **Stirps Fair (FAIR)**: live until 2026-12-31 23:59 UTC | [`EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM`](https://explorer.solana.com/address/EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM?cluster=devnet) |
 | **Stirps Root (ROOT)**: live until 2026-12-17 15:40 UTC | [`GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq`](https://explorer.solana.com/address/GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq?cluster=devnet) |
 | **Stirps Demo (STPD)**: full lifecycle, pool open | [`5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA`](https://explorer.solana.com/address/5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA?cluster=devnet) |
 | STPD Raydium CPMM pool | [`2J4NacPJ5x2GxbSyh7XeZfJfsYmAE6Po9nixvgcARcxG`](https://explorer.solana.com/address/2J4NacPJ5x2GxbSyh7XeZfJfsYmAE6Po9nixvgcARcxG?cluster=devnet) |
@@ -135,7 +147,7 @@ STPD, as read back with the app's own decoders:
 The video goes here once it is recorded: **pending**. It shows only things that really happen:
 
 1. **Sniper Board:** live CoinGecko receipts show how much of each new launch was bought in the launch block and the first 2 seconds.
-2. **A fair launch on a Seeker:** open ROOT, pick a level, read exactly what you sign, confirm in the Seed Vault wallet, and see the receipt.
+2. **A fair launch on a Seeker:** open FAIR (or ROOT before Dec 17), pick a level, read exactly what you sign, confirm in the Seed Vault wallet, and see the receipt.
 3. **Second commit:** "Try a second commit" is refused **on chain**; open the failed transaction in Explorer.
 4. **Equal split and pool:** STPD's window closed at the equal cap (C\* = 700), and its Raydium pool opened at the sale price with LP supply 0.
 5. **Claim, then the coin page:** live reserves and price against the launch price.
@@ -165,6 +177,7 @@ cd anchor/programs/stirps
 cargo-build-sbf --tools-version v1.57 --arch v3 --features devnet --sbf-out-dir ~/scratch/sbf-out/devnet-v3
 bash anchor/tests/integration/run.sh devnet     # validator suite (clones devnet features, deploys via CLI)
 bash anchor/scripts/deploy-devnet.sh            # deploy + seed ROOT/STPD (devnet only; keys outside git)
+node anchor/scripts/create-open-launch.mjs      # add FAIR, open through Dec 31 (devnet only, idempotent)
 ```
 
 **Android release APK:**
