@@ -1,14 +1,48 @@
+<div align="center">
+
+<img src="assets/logo.svg" width="92" height="92" alt="Stirps" />
+
 # Stirps
 
 **One equal share per Seeker phone, at one fixed price.**
 
-Stirps is a fair-launch launchpad built natively for the **Solana Seeker** phone. When a new coin launches on Solana today, bots buy in the very first block and dump on real people seconds later. Stirps removes both of their unfair edges:
+A fair-launch launchpad where every Solana Seeker phone gets one equal slot — zero speed edge, zero bot farms.<br/>
+A native Android app built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track.
+
+<p>
+  <img src="https://img.shields.io/badge/SOLANA_MOBILE-MWA_%2B_SEED_VAULT-9945FF?style=for-the-badge&labelColor=171317" alt="Solana Mobile MWA + Seed Vault" />
+  <img src="https://img.shields.io/badge/EXPO-ANDROID-F97316?style=for-the-badge&logo=expo&logoColor=white&labelColor=171317" alt="Expo Android" />
+  <img src="https://img.shields.io/badge/COINGECKO-PRO_DATA-8DC63F?style=for-the-badge&labelColor=171317" alt="CoinGecko Pro Data" />
+  <img src="https://img.shields.io/badge/RAYDIUM-CPMM_%2B_LP_BURN-38BDF8?style=for-the-badge&labelColor=171317" alt="Raydium CPMM + LP Burn" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/ANCHOR-RUST_ON--CHAIN-EA580C?style=for-the-badge&logo=rust&logoColor=white&labelColor=171317" alt="Anchor Rust On-Chain" />
+  <img src="https://img.shields.io/badge/SOLANA-DEVNET_LIVE-14F195?style=for-the-badge&logo=solana&logoColor=white&labelColor=171317" alt="Solana Devnet Live" />
+  <img src="https://img.shields.io/badge/TESTS-283_PASSING-22C55E?style=for-the-badge&labelColor=171317" alt="283 Tests Passing" />
+</p>
+
+<p>
+  <a href="https://github.com/darkfallX/Stirps/releases/tag/v0.1.0"><strong>Download APK (v0.1.0)</strong></a> ·
+  <a href="#try-stirps-in-2-minutes"><strong>Try it on Devnet</strong></a> ·
+  <a href="#how-a-fair-launch-works"><strong>How it works</strong></a> ·
+  <a href="#coingecko-data-at-work"><strong>CoinGecko Data</strong></a> ·
+  <a href="#3-minute-demo-video"><strong>Demo walkthrough</strong></a> ·
+  <a href="#screenshots"><strong>Screenshots</strong></a>
+</p>
+
+</div>
+
+---
+
+When a new coin launches on Solana today, bots buy in the very first block and dump on real people seconds later. Stirps removes both of their unfair edges:
 
 - **No speed advantage:** everyone commits during a time window and pays the exact same price.
 - **No wallet farms:** the on-chain program counts **Seeker Genesis Tokens** (one per physical phone), not wallets. A bot farm cannot spin up hundreds of real phones.
 
-Built **Dec 13–15, 2026** for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track, starting from the official Solana Mobile Expo template. Native Android (`arm64-v8a` + `x86_64`).
+Starting from the official Solana Mobile Expo template, Stirps ships native Android release builds (`arm64-v8a` for phones + `x86_64` for emulators).
 
+<a id="screenshots"></a>
 <p align="center">
   <img src="assets/screenshots/launches.png" width="205" alt="Stirps Launches screen" />
   <img src="assets/screenshots/sniper-board.png" width="205" alt="Stirps Sniper Board" />
@@ -54,7 +88,7 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 | `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,286,222 bytes (44.1 MiB) | `97a969a07d60d8ec134b6d8c2eeee251f20762a49d8d4965dd202e4c7f8efe6f` |
 | `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,878,165 bytes (45.7 MiB) | `6d63b19efa939206dfebd2dafc0b7600db4ed91441f5571c0cd3b75be0dba0e5` |
 
-- **Download:** GitHub Release link goes here when published (`v0.1.0`).
+- **Download:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0) — direct APK downloads: [`stirps-arm64-v8a.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-arm64-v8a.apk) · [`stirps-x86_64.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-x86_64.apk).
 - **Verification:** Both APKs pass `apksigner verify` (v2 scheme), enforce HTTPS-only transport, include the native Android countdown widget, and scan **CLEAN** across all 1,303 internal files for every server secret.
 
 ### Quick Walkthrough
