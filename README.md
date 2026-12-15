@@ -6,8 +6,8 @@
 
 **One equal share per Seeker phone, at one fixed price.**
 
-A fair-launch launchpad where every Solana Seeker phone gets one equal slot — zero speed edge, zero bot farms.<br/>
-A native Android app built Dec 13–15, 2026 for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track.
+A fair-launch launchpad where every Solana Seeker phone gets one equal slot, with zero speed edge and zero bot farms.<br/>
+A native Android app built for the **Long Tail: Seeker Mobile Apps with CoinGecko Data** track.
 
 <p>
   <img src="https://img.shields.io/badge/SOLANA_MOBILE-MWA_%2B_SEED_VAULT-9945FF?style=for-the-badge&labelColor=171317" alt="Solana Mobile MWA + Seed Vault" />
@@ -54,7 +54,7 @@ Starting from the official Solana Mobile Expo template, Stirps ships native Andr
 
 ## How a Fair Launch Works
 
-Every step is enforced on Solana by the Stirps Anchor program — not by a backend database.
+Every step is enforced on Solana by the Stirps Anchor program, not by a backend database.
 
 ```mermaid
 flowchart LR
@@ -73,13 +73,13 @@ flowchart LR
    - **Oversubscribed:** the program computes one equal cap per phone (water-filling) and refunds the extra SOL automatically. Arriving first buys nothing.
 4. **Open pool & burn LP:** The program itself opens a **Raydium CPMM pool at the exact launch price** and **burns 100% of the LP tokens** in the same instruction so liquidity can never be pulled.
 5. **Claim:** Buyers claim their unlocked coins and any refunded SOL; creators claim their proceeds.
-6. **Fail-safes:** If the minimum raise isn't reached — or if a closed launch is not opened within 3 days (`Cancel stuck launch`) — every buyer gets **100% of their SOL back** directly from the program.
+6. **Fail-safes:** If the minimum raise isn't reached, or if a closed launch is not opened within 3 days (`Cancel stuck launch`), every buyer gets **100% of their SOL back** directly from the program.
 
 ---
 
 ## Try Stirps in 2 Minutes
 
-Stirps connects out of the box to the live HTTPS server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data — no USB cable, no local setup, and no API keys needed.
+Stirps connects out of the box to the live HTTPS server at **`https://stirps-production.up.railway.app`** over Wi-Fi or mobile data. No USB cable, no local setup, and no API keys needed.
 
 ### Release APKs
 
@@ -88,7 +88,7 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 | `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,286,222 bytes (44.1 MiB) | `97a969a07d60d8ec134b6d8c2eeee251f20762a49d8d4965dd202e4c7f8efe6f` |
 | `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,878,165 bytes (45.7 MiB) | `6d63b19efa939206dfebd2dafc0b7600db4ed91441f5571c0cd3b75be0dba0e5` |
 
-- **Download:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0) — direct APK downloads: [`stirps-arm64-v8a.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-arm64-v8a.apk) · [`stirps-x86_64.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-x86_64.apk).
+- **Download:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0) (direct APK downloads: [`stirps-arm64-v8a.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-arm64-v8a.apk) · [`stirps-x86_64.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-x86_64.apk)).
 - **Verification:** Both APKs pass `apksigner verify` (v2 scheme), enforce HTTPS-only transport, include the native Android countdown widget, and scan **CLEAN** across all 1,303 internal files for every server secret.
 
 ### Quick Walkthrough
@@ -107,12 +107,12 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
      | `judge-StirpsDemo04` | `judge-StirpsDemo09` |
      | `judge-StirpsDemo05` | `judge-StirpsDemo10` |
 
-     *Devnet only — never works on mainnet. Each code acts as one phone per launch.*
+     *Devnet only. Never works on mainnet. Each code acts as one phone per launch.*
    - **Watch mode:** Browse every launch, the Sniper Board, and live coin/pool pages without connecting a wallet.
 4. **Get free Devnet SOL in one tap:** On **Profile** (or on a live launch when your balance is low), tap **`Get 0.15 devnet SOL`** to fund your wallet directly from Stirps' built-in devnet faucet *(or use [faucet.solana.com](https://faucet.solana.com))*.
 5. **Commit & verify anti-sybil protection:**
    - Open **Stirps Fair (`FAIR`)** (live through **Dec 31, 2026**), choose **`0.01 SOL`**, tap **`Commit 0.01 SOL`**, and confirm in your wallet.
-   - Right after confirmation, tap **`Try a second commit`** — the on-chain program refuses the second commit from the same phone/code and returns an Explorer link.
+   - Right after confirmation, tap **`Try a second commit`**. The on-chain program refuses the second commit from the same phone/code and returns an Explorer link.
 6. **Inspect a completed launch & LP burn:** Open **Launches -> Ended -> Stirps Demo (`STPD`) -> View coin tracker** to see a live Raydium CPMM pool opened by the program with **`LP tokens that exist now: 0` (`VERIFIED`)**.
 
 ---
@@ -141,10 +141,10 @@ All CoinGecko Pro API calls run through the Stirps backend (`server/src/coingeck
 
 - **Official Solana Mobile Template:** Built from `solana-mobile/templates` (`mobile/expo-kit-anchor`, Expo 58, React Native 0.88 New Architecture).
 - **Mobile Wallet Adapter & Seed Vault:** Uses `@wallet-ui/react-native-kit` for wallet connect, Sign-In With Solana (SIWS), and legacy transaction signing with fingerprint confirmation on Seeker.
-- **Token-2022 Seeker Genesis Token (SGT):** Verifies official Seeker Genesis group membership (`GT22s89nU4iWFkNXj1Bw6uYhJJWDRPpShHt4Bk8f99Te`), metadata pointer, and frozen/active token accounts — tested against real mainnet SGT account bytes.
+- **Token-2022 Seeker Genesis Token (SGT):** Verifies official Seeker Genesis group membership (`GT22s89nU4iWFkNXj1Bw6uYhJJWDRPpShHt4Bk8f99Te`), metadata pointer, and frozen/active token accounts, tested against real mainnet SGT account bytes.
 - **`.skr` Seeker ID:** Resolves a wallet's AllDomains `.skr` main domain in two mainnet reads, verifying both current ownership and expiry against real mainnet account bytes.
 - **Native Android Home-Screen Countdown Widget:** Committed local Expo Module (`app/modules/stirps-widget`) with a Kotlin `AppWidgetProvider` (`RemoteViews` `Chronometer`) that ticks down to the next live launch without waking the app and deep-links straight into `stirps://launch/<address>`.
-- **Android Launch Reminders:** Schedules local on-device notifications (`expo-notifications`) when launch windows open and close — works reliably even offline.
+- **Android Launch Reminders:** Schedules local on-device notifications (`expo-notifications`) when launch windows open and close, working reliably even offline.
 
 ---
 
@@ -185,9 +185,9 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 |---|---|
 | **Stirps Program (SBPF v3)** | [`muLcbAs1ruk4S1UE8quDTQ2GY4SckAqof62XSzP5Umy`](https://explorer.solana.com/address/muLcbAs1ruk4S1UE8quDTQ2GY4SckAqof62XSzP5Umy?cluster=devnet) |
 | **Config PDA** | `8ZZCNi3qzXnEV6H7TNow6CGqc7u3YbVp5z6uy8cs776o` (pass signer `3Y47L6FCtaxbBrodh8GDCAUypePeDSYZJKSpQ1mrw8C3`) |
-| **Stirps Fair (`FAIR`)** — live through Dec 31, 2026 | [`EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM`](https://explorer.solana.com/address/EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM?cluster=devnet) |
-| **Stirps Root (`ROOT`)** — live through Dec 17, 2026 | [`GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq`](https://explorer.solana.com/address/GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq?cluster=devnet) |
-| **Stirps Demo (`STPD`)** — full lifecycle, pool open | [`5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA`](https://explorer.solana.com/address/5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA?cluster=devnet) |
+| **Stirps Fair (`FAIR`)** (live through Dec 31, 2026) | [`EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM`](https://explorer.solana.com/address/EfdeGZjN1V6TZKtpnwF57QxbVPW3LhdqEZ5a982Q1RcM?cluster=devnet) |
+| **Stirps Root (`ROOT`)** (live through Dec 17, 2026) | [`GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq`](https://explorer.solana.com/address/GKxBKuTdUpoi8DyrKLhUEbHZeBCV4kamUNDowBUCLbeq?cluster=devnet) |
+| **Stirps Demo (`STPD`)** (full lifecycle, pool open) | [`5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA`](https://explorer.solana.com/address/5kQnutf6nuxwLiJBVCb7btJKFJCKHZRAxX8hSToMCUiA?cluster=devnet) |
 | **STPD Raydium CPMM Pool** (`0` live LP supply) | [`2J4NacPJ5x2GxbSyh7XeZfJfsYmAE6Po9nixvgcARcxG`](https://explorer.solana.com/address/2J4NacPJ5x2GxbSyh7XeZfJfsYmAE6Po9nixvgcARcxG?cluster=devnet) |
 | **Pool-Open & LP-Burn Transaction** | [`6563RhAM49sg…fy5Jrg`](https://explorer.solana.com/tx/6563RhAM49sgt3qUBSRgBhe19jX6n72C93Jx3vjRbHYX4boG6N9hXFjFCjG3ukcpeVrjMGCFUpGWuhsHgyfy5Jrg?cluster=devnet) |
 | **Dedicated Devnet Faucet** | [`HzWg2M8kFJGj8ZsnkoveaPh122Ty9cAutPv4NK3pwiSg`](https://explorer.solana.com/address/HzWg2M8kFJGj8ZsnkoveaPh122Ty9cAutPv4NK3pwiSg?cluster=devnet) |
@@ -197,7 +197,7 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 | Suite | Result |
 |---|---|
 | `crates/stirps-core` (`no_std`, 0 deps: split math, fuzzing, SGT, pass, mint rules) | **53 / 53 passing** |
-| Anchor program host tests (layout fixtures, Raydium constants — mainnet & devnet) | **5 / 5** and **5 / 5 passing** |
+| Anchor program host tests (layout fixtures, Raydium constants for mainnet & devnet) | **5 / 5** and **5 / 5 passing** |
 | Validator integration suite (real Raydium CPMM bytecode + real mainnet SGT, cloned cluster features) | **Devnet 12 / 12** (33 refusal checks, 51 exact assertions), **Mainnet 2 / 2** |
 | `server/` (CoinGecko cache, Sniper Board, SGT, `.skr`, passes, devnet faucet) | **75 / 75 passing** (`tsc` clean) |
 | `app/` (instruction byte-for-byte parity vs IDL & validator, decoders, views, widget, alerts) | **131 / 131 passing** (`tsc` + `expo lint` 0 errors/0 warnings) |
@@ -211,12 +211,12 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 *Video link goes here once uploaded.*
 
 **Walkthrough flow (real on-device footage):**
-1. **Fair Launch first (0:00–0:20):** Open Stirps straight onto **Launches** — one equal share per Seeker phone, one fixed price — with **Stirps Fair (`FAIR`)** live on devnet.
-2. **Proof of the problem (0:20–0:45):** Switch to the **Sniper Board** — live CoinGecko receipts showing new Solana launches with up to 90%+ of first-minute volume bought in Block 0.
-3. **Commit & Sign (0:45–1:30):** Connect wallet, verify Seeker / judge pass, fund via **Get 0.15 devnet SOL**, commit `0.01 SOL` on `FAIR`, and open the confirmed receipt.
-4. **Anti-Sybil Refusal (1:30–2:00):** Tap **Try a second commit** — refused on chain since each phone gets one slot.
-5. **Equal Split, Raydium Pool & LP Burn (2:00–2:35):** Open **Stirps Demo (`STPD`)** (`140%` demand -> equal `700 STPD` cap) -> **View coin tracker** showing the live Raydium pool at `0.0% vs launch` and **`LP tokens that exist now: 0` (`VERIFIED`)**.
-6. **Create Launch & Watch Mode (2:35–3:00):** Quick view of single-signer **Create Launch** with CoinGecko comparables and non-Seeker **Watch Mode**.
+1. **Fair Launch first (0:00 to 0:20):** Open Stirps straight onto **Launches** (one equal share per Seeker phone, one fixed price) with **Stirps Fair (`FAIR`)** live on devnet.
+2. **Proof of the problem (0:20 to 0:45):** Switch to the **Sniper Board** to show live CoinGecko receipts of new Solana launches with up to 90%+ of first-minute volume bought in Block 0.
+3. **Commit & Sign (0:45 to 1:30):** Connect wallet, verify Seeker / judge pass, fund via **Get 0.15 devnet SOL**, commit `0.01 SOL` on `FAIR`, and open the confirmed receipt.
+4. **Anti-Sybil Refusal (1:30 to 2:00):** Tap **Try a second commit**. The transaction is refused on chain because each phone gets one slot.
+5. **Equal Split, Raydium Pool & LP Burn (2:00 to 2:35):** Open **Stirps Demo (`STPD`)** (`140%` demand -> equal `700 STPD` cap) -> **View coin tracker** showing the live Raydium pool at `0.0% vs launch` and **`LP tokens that exist now: 0` (`VERIFIED`)**.
+6. **Create Launch & Watch Mode (2:35 to 3:00):** Quick view of single-signer **Create Launch** with CoinGecko comparables and non-Seeker **Watch Mode**.
 
 ---
 
@@ -225,7 +225,7 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 Requires **Node 22+** (and Rust + Solana CLI / platform-tools v1.57 for program builds).
 
 ```bash
-# 1. Server (Node 22 built-ins only — zero runtime npm deps; Dockerfile included)
+# 1. Server (Node 22 built-ins only, zero runtime npm deps, Dockerfile included)
 cp .env.example .env                # fill in secrets locally; never commit .env
 cd server && npm install && npm test && npm start
 
@@ -253,11 +253,11 @@ cd android
 
 ---
 
-## Roadmap — Mainnet & v1.1
+## Roadmap: Mainnet & v1.1
 
 Stirps is built as a production-bound Solana Mobile application. With the core on-chain protocol, mainnet direct-SGT build, Raydium CPMM LP-burn integration, live CoinGecko analytics, and native Android app complete, the next milestones after this hackathon are:
 
-1. **Mainnet Launch (`commit_direct`):** Complete an independent smart-contract security audit and deploy the already-tested mainnet build — where Seeker Genesis Tokens are verified directly on chain with zero server trust.
+1. **Mainnet Launch (`commit_direct`):** Complete an independent smart-contract security audit and deploy the already-tested mainnet build, where Seeker Genesis Tokens are verified directly on chain with zero server trust.
 2. **Solana dApp Store Release:** Sign builds with a dedicated production release keystore, publish Stirps to the Solana Seeker dApp Store, and ship a custom domain for wallet identity and deep links.
 3. **Deeper `.skr` Seeker Identity:** Expand `.skr` resolution beyond main domains to cover all owned `.skr` names and display verified `.skr` handles across launch activity and receipts.
 4. **Remote Push & Creator Dashboard:** Enable Expo/FCM push delivery alongside on-device reminders for real-time window-open and claim alerts, plus post-launch holder retention tracking comparing Stirps fair launches directly against sniped launches on mainnet.
