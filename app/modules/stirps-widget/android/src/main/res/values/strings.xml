@@ -1,0 +1,4 @@
+<resources>
+  <string name="stirps_widget_label">Stirps countdown</string>
+  <string name="stirps_widget_description">The next fair launch: one price for every Seeker phone, counting down to its window.</string>
+</resources>

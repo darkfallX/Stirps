@@ -1,0 +1,5 @@
+address=BLJGXXKnNdZEaXTGqZaaNoZ1UkkbD1dXht8DjVz2eeZV
+owner=D2ehKLUQApN8ZxcANjwuTJC7bk7BMJn2voofXy17tCrs
+mint=5mXbkqKz883aufhAsx3p5Z1NcvD2ppZbdTTznM6oUKLj
+state=frozen
+amount=1

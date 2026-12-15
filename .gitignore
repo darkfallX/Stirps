@@ -1,0 +1,56 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id.json
+*-keypair.json
+keypairs/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Anchor / Rust
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Expo / React Native / Android
+.expo/
+.expo-shared/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+ios/Pods/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Data
+server/data/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-journal
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

@@ -1,0 +1,21 @@
+{
+  "name": "stirps-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stirps backend: CoinGecko cache, Sniper Board, mainnet SGT check, devnet pass signer, notifications.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node --disable-warning=ExperimentalWarning scripts/smoke.ts",
+    "judge:add": "node --disable-warning=ExperimentalWarning scripts/judge-code.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3"
+  }
+}

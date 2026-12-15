@@ -1,0 +1,36 @@
+[package]
+name = "stirps"
+version = "0.1.0"
+description = "Stirps: one equal share per Seeker phone"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "stirps"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+# Devnet build: devnet Raydium constants + commit_with_pass (Seeker pass and Judge pass).
+# The default (mainnet) build compiles none of it.
+devnet = []
+
+[dependencies]
+anchor-lang = { version = "1.2.2", features = ["init-if-needed"] }
+anchor-spl = { version = "1.2.2" }
+# Already in the dependency tree via anchor-lang (no new download): instructions
+# sysvar loaders for the Ed25519 pass check, and the Ed25519 program id.
+solana-instructions-sysvar = "3.0"
+solana-sdk-ids = "3.1"
+stirps-core = { path = "../../../crates/stirps-core" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

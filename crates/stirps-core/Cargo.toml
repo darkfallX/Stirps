@@ -1,0 +1,15 @@
+[package]
+name = "stirps-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89.0"
+description = "Pure, dependency-free logic for the Stirps program: equal split, Seeker pass check, SGT check."
+license = "Apache-2.0"
+publish = false
+
+# No dependencies on purpose: this crate is no_std, compiles for the host and
+# for SBF, and is tested natively with `cargo test`.
+[dependencies]
+
+[lib]
+path = "src/lib.rs"

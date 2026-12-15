@@ -1,0 +1,6 @@
+{
+  "name": "stirps-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stirps Android home-screen countdown widget (local Expo module, autolinked from app/modules)."
+}

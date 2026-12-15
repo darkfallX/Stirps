@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome Piike: white card, 1dp #E5ECE9 hairline, #171317 ink. RemoteViews-safe views only. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/stirps_widget_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/stirps_widget_bg"
+  android:orientation="vertical"
+  android:padding="16dp">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:fontFamily="monospace"
+      android:letterSpacing="0.14"
+      android:text="STIRPS"
+      android:textColor="#6E6A72"
+      android:textSize="11sp"
+      android:textStyle="bold" />
+
+    <TextView
+      android:id="@+id/stirps_widget_symbol"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:background="@drawable/stirps_widget_pill"
+      android:fontFamily="monospace"
+      android:paddingStart="8dp"
+      android:paddingTop="3dp"
+      android:paddingEnd="8dp"
+      android:paddingBottom="3dp"
+      android:textColor="#FFFFFF"
+      android:textSize="11sp"
+      android:textStyle="bold"
+      android:visibility="gone" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/stirps_widget_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:ellipsize="end"
+    android:fontFamily="sans-serif-medium"
+    android:maxLines="1"
+    android:text="No launches yet"
+    android:textColor="#171317"
+    android:textSize="17sp"
+    android:textStyle="bold" />
+
+  <TextView
+    android:id="@+id/stirps_widget_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:maxLines="1"
+    android:text="Tap to open Stirps"
+    android:textColor="#6E6A72"
+    android:textSize="12sp" />
+
+  <Chronometer
+    android:id="@+id/stirps_widget_timer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:fontFamily="monospace"
+    android:textColor="#171317"
+    android:textSize="26sp"
+    android:textStyle="bold"
+    android:visibility="gone" />
+
+  <TextView
+    android:id="@+id/stirps_widget_ended"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:fontFamily="monospace"
+    android:text="Ended · tap to refresh"
+    android:textColor="#171317"
+    android:textSize="18sp"
+    android:textStyle="bold"
+    android:visibility="gone" />
+
+  <TextView
+    android:id="@+id/stirps_widget_detail"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    android:ellipsize="end"
+    android:fontFamily="monospace"
+    android:maxLines="1"
+    android:textColor="#6E6A72"
+    android:textSize="11sp"
+    android:visibility="gone" />
+</LinearLayout>
