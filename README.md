@@ -24,13 +24,12 @@ A native Android app built for the **Long Tail: Seeker Mobile Apps with CoinGeck
 
 <p>
   <a href="https://github.com/darkfallX/Stirps/releases/tag/v0.1.0"><strong>Download APK (v0.1.0)</strong></a> ·
+  <a href="WALKTHROUGH.md"><strong>Step-by-step Walkthrough</strong></a> ·
   <a href="https://youtu.be/1Y9FBflZjZ0"><strong>Watch the demo (2:19)</strong></a> ·
   <a href="https://x.com/Darkfall_x/status/2132939527455219867"><strong>X Thread</strong></a> ·
   <a href="#try-stirps-in-2-minutes"><strong>Try it on Devnet</strong></a> ·
   <a href="#how-a-fair-launch-works"><strong>How it works</strong></a> ·
-  <a href="#coingecko-data-at-work"><strong>CoinGecko Data</strong></a> ·
-  <a href="#roadmap-from-hackathon-build-to-a-live-launchpad"><strong>Roadmap</strong></a> ·
-  <a href="#screenshots"><strong>Screenshots</strong></a>
+  <a href="#roadmap-from-hackathon-build-to-a-live-launchpad"><strong>Roadmap</strong></a>
 </p>
 
 </div>
@@ -94,6 +93,8 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 - **Verification:** Both APKs pass `apksigner verify` (v2 scheme), enforce HTTPS-only transport, include the native Android countdown widget, and scan **CLEAN** across all 1,303 internal files for every server secret.
 
 ### Quick Walkthrough
+
+*Want the full tap-by-tap phone guide plus every developer verification command? Open [**WALKTHROUGH.md**](WALKTHROUGH.md).*
 
 1. **Install:** Open `stirps-arm64-v8a.apk` on your Android/Seeker phone (or drag `stirps-x86_64.apk` onto an x86_64 Android emulator).
 2. **Wallet setup (Devnet):** On a non-Seeker phone, install **Solflare** or **Phantom** and switch it to **Solana Devnet**:
