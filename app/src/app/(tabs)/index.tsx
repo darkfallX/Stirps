@@ -19,7 +19,7 @@ import { color, radius, space, type } from '../../theme/tokens'
 
 const MODE_PILL = {
   seeker: { label: 'Seeker verified', tone: 'ink' },
-  judge: { label: 'Judge pass', tone: 'warn' },
+  judge: { label: 'Judge pass', tone: 'neutral' },
   watch: { label: 'Watch mode', tone: 'neutral' },
 } as const
 
@@ -58,6 +58,7 @@ export default function LaunchesScreen() {
     <Screen
       kicker="Stirps"
       title="Launches"
+      showJudgeChip={false}
       right={
         <Pressable
           onPress={() => router.navigate('/profile')}

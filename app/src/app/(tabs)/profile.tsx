@@ -20,7 +20,7 @@ import { color, layout, radius, space, type } from '../../theme/tokens'
 export default function ProfileScreen() {
   const { serverUrl } = useSession()
   return (
-    <Screen kicker="You" title="Profile">
+    <Screen kicker="You" title="Profile" showJudgeChip={false}>
       <WalletCard />
       <SeekerCard />
       <MyLaunchesCard />

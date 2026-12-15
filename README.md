@@ -24,10 +24,11 @@ A native Android app built for the **Long Tail: Seeker Mobile Apps with CoinGeck
 
 <p>
   <a href="https://github.com/darkfallX/Stirps/releases/tag/v0.1.0"><strong>Download APK (v0.1.0)</strong></a> ·
+  <a href="#demo-video--links"><strong>Watch the demo (2:19)</strong></a> ·
   <a href="#try-stirps-in-2-minutes"><strong>Try it on Devnet</strong></a> ·
   <a href="#how-a-fair-launch-works"><strong>How it works</strong></a> ·
   <a href="#coingecko-data-at-work"><strong>CoinGecko Data</strong></a> ·
-  <a href="#3-minute-demo-video"><strong>Demo walkthrough</strong></a> ·
+  <a href="#roadmap-from-hackathon-build-to-a-live-launchpad"><strong>Roadmap</strong></a> ·
   <a href="#screenshots"><strong>Screenshots</strong></a>
 </p>
 
@@ -85,8 +86,8 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
 
 | APK | Best for | Size | SHA-256 |
 |---|---|---|---|
-| `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,289,918 bytes (44.1 MiB) | `e655c0fa4ef6b384b84a5d604a0f25aa6f479601b48d815d506cb6e4c693004a` |
-| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,881,861 bytes (45.7 MiB) | `478d7e67516a743bf3526cb7ba7215a58fc95cf08648205c90238743d017bcec` |
+| `stirps-arm64-v8a.apk` | Solana Seeker & 64-bit Android phones | 46,289,870 bytes (44.1 MiB) | `678a52194edc60338e85628572236d40527cf9221a7457164b2115c104a96cdc` |
+| `stirps-x86_64.apk` | Android emulators on x86_64 laptops | 47,881,813 bytes (45.7 MiB) | `18e337b7eec91ab11829c46a023823db04b0aa4b14109da784e753a07eb01ed0` |
 
 - **Download:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0) (direct APK downloads: [`stirps-arm64-v8a.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-arm64-v8a.apk) · [`stirps-x86_64.apk`](https://github.com/darkfallX/Stirps/releases/download/v0.1.0/stirps-x86_64.apk)).
 - **Verification:** Both APKs pass `apksigner verify` (v2 scheme), enforce HTTPS-only transport, include the native Android countdown widget, and scan **CLEAN** across all 1,303 internal files for every server secret.
@@ -208,17 +209,19 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 
 ---
 
-## 3-Minute Demo Video
+## Demo Video & Links
 
-*Video link goes here once uploaded.*
+- **YouTube Demo (2:19):** `[YOUTUBE_DEMO_LINK]`
+- **X Announcement Thread:** `[X_POST_LINK]`
+- **Release APKs:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0)
 
-**Walkthrough flow (real on-device footage):**
-1. **Fair Launch first (0:00 to 0:20):** Open Stirps straight onto **Launches** (one equal share per Seeker phone, one fixed price) with **Stirps Fair (`FAIR`)** live on devnet.
-2. **Proof of the problem (0:20 to 0:45):** Switch to the **Sniper Board** to show live CoinGecko receipts of new Solana launches with up to 90%+ of first-minute volume bought in Block 0.
-3. **Commit & Sign (0:45 to 1:30):** Connect wallet, verify Seeker / judge pass, fund via **Get 0.15 devnet SOL**, commit `0.01 SOL` on `FAIR`, and open the confirmed receipt.
-4. **Anti-Sybil Refusal (1:30 to 2:00):** Tap **Try a second commit**. The transaction is refused on chain because each phone gets one slot.
-5. **Equal Split, Raydium Pool & LP Burn (2:00 to 2:35):** Open **Stirps Demo (`STPD`)** (`140%` demand -> equal `700 STPD` cap) -> **View coin tracker** showing the live Raydium pool at `0.0% vs launch` and **`LP tokens that exist now: 0` (`VERIFIED`)**.
-6. **Create Launch & Watch Mode (2:35 to 3:00):** Quick view of single-signer **Create Launch** with CoinGecko comparables and non-Seeker **Watch Mode**.
+**What the demo shows (real on-device Android footage + on-chain devnet txs):**
+1. **The sniping problem (0:00 to 0:25):** How launch-block bots take supply in seconds, backed by 100 real Solana launches from the Stirps Sniper Board (`94 of 100` bought in block 0).
+2. **How Stirps works (0:26 to 0:59):** Fixed-price commit window, one Seeker Genesis Token per share, equal water-filling split on oversubscription, and Raydium CPMM pool with 100% LP burned.
+3. **Live CoinGecko data on phone (1:00 to 1:24):** Live devnet launches priced in USD, Sniper Board, a live Sniper Receipt (`32.3%` in block 0 vs `0%` on Stirps), and honest non-Seeker verification.
+4. **Live commit & on-chain refusal (1:25 to 1:48):** Real `0.01 SOL` commit to **Stirps Fair (`FAIR`)** signed in Solflare, followed by a second commit attempt **refused on chain** (`AccountAlreadyInUse (0)`).
+5. **Equal split, LP burn & Create Launch (1:49 to 2:07):** **Stirps Demo (`STPD`)** at `140%` demand (`700` max per phone), live Raydium pool with **`LP tokens that exist now: 0` (`VERIFIED`)**, and CoinGecko comparables in Create Launch.
+6. **On-chain proof summary (2:08 to 2:19):** Verified Solana devnet transaction signatures and program logs.
 
 ---
 
@@ -255,12 +258,37 @@ cd android
 
 ---
 
-## Roadmap: Mainnet & v1.1
+## Roadmap: From Hackathon Build to a Live Launchpad
 
-Stirps is built as a production-bound Solana Mobile application. With the core on-chain protocol, mainnet direct-SGT build, Raydium CPMM LP-burn integration, live CoinGecko analytics, and native Android app complete, the next milestones after this hackathon are:
+### The problem, measured
 
-1. **Mainnet Launch (`commit_direct`):** Complete an independent smart-contract security audit and deploy the already-tested mainnet build, where Seeker Genesis Tokens are verified directly on chain with zero server trust.
-2. **Solana dApp Store Release:** Sign builds with a dedicated production release keystore, publish Stirps to the Solana Seeker dApp Store, and ship a custom domain for wallet identity and deep links.
-3. **Deeper `.skr` Seeker Identity:** Expand `.skr` resolution beyond main domains to cover all owned `.skr` names and display verified `.skr` handles across launch activity and receipts.
-4. **Remote Push & Creator Dashboard:** Enable Expo/FCM push delivery alongside on-device reminders for real-time window-open and claim alerts, plus post-launch holder retention tracking comparing Stirps fair launches directly against sniped launches on mainnet.
-5. **Creator Launch Controls:** Support longer configurable creator launch windows directly in the mobile Create flow, allow optional allowlist/community rounds for Seeker chapters, and expand AMM pool routing alongside Raydium CPMM.
+Across the last 100 new Solana launches tracked live on the Stirps Sniper Board (CoinGecko Pro data), a median **12.6%** of first-minute buying landed in the launch block, **24.8%** landed in the first 2 seconds, and the **top 3 wallets took 39.7%** of the first minute. Most of that volume is automated bots. Real people arrive seconds later and buy at a worse price.
+
+Stirps fixes this with one rule a bot farm cannot fake: **one equal slot per Seeker phone, enforced on chain.**
+
+### Who it is for
+
+- **Projects** that want a fair start: a real holder base of verified Seeker owners instead of snipers who sell in minutes.
+- **Seeker owners** who want early access to new Solana coins at the same fixed price as everyone else, with automatic 100% refunds if a raise misses its minimum.
+
+### What is already built
+
+- Anchor program covering the full launch cycle: commit, equal water-filling split, automatic refunds, stuck-launch fail-safe, Raydium CPMM pool creation, and 100% LP burn.
+- Mainnet direct-SGT build (`commit_direct`), tested against real mainnet Seeker Genesis Token bytes with all devnet pass code compiled out.
+- Native Android app (`arm64-v8a` + `x86_64`), Kotlin home-screen countdown widget, live CoinGecko-backed backend, and 283 passing automated tests.
+
+### Rollout Plan
+
+| Phase | Target | What ships | How we measure success |
+|---|---|---|---|
+| 1. Audit & Mainnet | Q1 2027 | Independent smart-contract security audit, custom domain, production release keystore, and mainnet deploy of `commit_direct` | Public audit report with zero open high or critical findings |
+| 2. First Partner Launches | Q1 to Q2 2027 | 2 to 3 live fair launches with Solana Seeker community projects and official Solana dApp Store listing | 250+ verified Seeker phones per launch, and stronger 7-day holder retention than comparable sniped launches tracked on the Sniper Board |
+| 3. Open Self-Serve Launchpad | Q2 2027 | Self-serve mobile Create flow with configurable multi-day windows, full `.skr` identity display, creator retention dashboard, and push alerts | 10+ independent community launches per month without hands-on onboarding |
+
+### How Stirps sustains itself
+
+A straightforward **1.5% protocol fee on successful raises**, collected automatically on chain when the Raydium pool opens. Failed or refunded launches pay **0%**, keeping incentives aligned with both projects and buyers.
+
+### Why we are building this
+
+Most Solana launches today are won by bots before a real person can tap buy, which pushes everyday mobile users out of the ecosystem. Seeker hardware gives Solana something no other chain has: verifiable one-phone-one-person access. Stirps is built to go from this devnet release through security audit and onto the Solana dApp Store as the default fair-launch home for Seeker communities.

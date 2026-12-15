@@ -134,6 +134,18 @@ function ReceiptBody({
         </StatTiles>
       ) : null}
 
+      <Card title="The same launch on Stirps">
+        <View style={styles.cmpHead}>
+          <Text style={[type.small, { flex: 1 }]} />
+          <Text style={[type.pill, styles.cmpCol, { color: color.grey }]}>This launch</Text>
+          <Text style={[type.pill, styles.cmpCol, { color: color.ink }]}>Stirps</Text>
+        </View>
+        <CmpRow k="Bought in the launch block" a={formatPct(fb?.sharePct, { decimals: 1 })} b="0%" />
+        <CmpRow k="Bought in the first 2 s" a={formatPct(r.first2s?.sharePct, { decimals: 1 })} b="0%" />
+        <CmpRow k="Top 3 wallets" a={formatPct(r.first60s.top3SharePct, { decimals: 1 })} b="3 equal shares" />
+        <CmpRow k="Price paid" a="Rises with every buy" b="One fixed price" />
+      </Card>
+
       <Card title="First 60 seconds">
         <KeyValue k="Buys" v={formatCount(r.first60s.buys)} />
         <KeyValue k="Unique wallets" v={formatCount(r.first60s.uniqueBuyers)} />
@@ -162,18 +174,6 @@ function ReceiptBody({
         <KeyValue k="Liquidity" v={formatUsd(r.liquidityUsd)} />
         <KeyValue k="Volume 24h" v={formatUsd(r.volume24hUsd)} />
         <KeyValue k="Holders" v={formatCount(r.holders)} />
-      </Card>
-
-      <Card title="The same launch on Stirps">
-        <View style={styles.cmpHead}>
-          <Text style={[type.small, { flex: 1 }]} />
-          <Text style={[type.pill, styles.cmpCol, { color: color.grey }]}>This launch</Text>
-          <Text style={[type.pill, styles.cmpCol, { color: color.ink }]}>Stirps</Text>
-        </View>
-        <CmpRow k="Bought in the launch block" a={formatPct(fb?.sharePct, { decimals: 1 })} b="0%" />
-        <CmpRow k="Bought in the first 2 s" a={formatPct(r.first2s?.sharePct, { decimals: 1 })} b="0%" />
-        <CmpRow k="Top 3 wallets" a={formatPct(r.first60s.top3SharePct, { decimals: 1 })} b="3 equal shares" />
-        <CmpRow k="Price paid" a="Rises with every buy" b="One fixed price" />
       </Card>
 
       <Card title="Top early buyers" right={<Text style={type.small}>first minute</Text>}>

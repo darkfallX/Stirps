@@ -858,7 +858,6 @@ function CommitSheet({
                 k="Coins"
                 v={`${formatCoins(chosen.coins, launch.coinDecimals, launch.coinDecimals)} ${unit}`}
               />
-              <KeyValue k="Size" v={`Level ${chosen.k}/${LEVELS} of the per-phone cap`} mono={false} />
               <KeyValue
                 k="Pass"
                 v={mode === 'seeker' ? 'Seeker verified' : 'Judge pass · devnet · not a Seeker'}
@@ -918,7 +917,7 @@ function ReminderCard({
       <Text style={type.small}>{note}</Text>
       <Button
         label={set ? 'Cancel reminder' : 'Remind me'}
-        variant={set ? 'outline' : 'primary'}
+        variant="outline"
         loading={toggle.isPending}
         disabled={reminders.isPending}
         onPress={() => toggle.mutate(!set)}
