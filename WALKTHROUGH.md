@@ -53,7 +53,7 @@ Everything in this hackathon build runs on **Solana Devnet** (free test SOL, zer
      | `judge-StirpsDemo04` | `judge-StirpsDemo10` |
      | `judge-StirpsDemo05` | `judge-StirpsDemo12` |
 
-     *Note: Judge codes work on devnet only and are compiled out of the mainnet program completely. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry.*
+     *Note: Judge codes work on devnet only and are compiled out of the mainnet program completely. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry. Judges: 24 additional private devnet codes are included in the submission notes if the public codes above are already used on this launch.*
 
 4. **Fund your devnet wallet in one tap:** right inside the **Wallet** card on **Profile**, tap **`Get 0.15 devnet SOL`**. Wait ~3 seconds and your devnet balance updates to `0.15 SOL` automatically (no external faucet needed).
 

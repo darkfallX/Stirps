@@ -112,7 +112,7 @@ Stirps connects out of the box to the live HTTPS server at **`https://stirps-pro
      | `judge-StirpsDemo04` | `judge-StirpsDemo10` |
      | `judge-StirpsDemo05` | `judge-StirpsDemo12` |
 
-     *Devnet only. Never works on mainnet. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry.*
+     *Devnet only. Never works on mainnet. Each code acts as one phone per launch. Pick any code at random: if your first commit says `Refused on chain`, another tester already used that code on this launch. Switch to a different code in Profile and retry. Judges: 24 additional private devnet codes are included in the submission notes if the public codes above are already used on this launch.*
    - **Watch mode:** Browse every launch, the Sniper Board, and live coin/pool pages without connecting a wallet.
 4. **Get free Devnet SOL in one tap:** On **Profile** (or on a live launch when your balance is low), tap **`Get 0.15 devnet SOL`** to fund your wallet directly from Stirps' built-in devnet faucet *(or use [faucet.solana.com](https://faucet.solana.com))*.
 5. **Commit & verify anti-sybil protection:**
