@@ -24,7 +24,8 @@ A native Android app built for the **Long Tail: Seeker Mobile Apps with CoinGeck
 
 <p>
   <a href="https://github.com/darkfallX/Stirps/releases/tag/v0.1.0"><strong>Download APK (v0.1.0)</strong></a> ·
-  <a href="#demo-video--links"><strong>Watch the demo (2:19)</strong></a> ·
+  <a href="https://youtu.be/1Y9FBflZjZ0"><strong>Watch the demo (2:19)</strong></a> ·
+  <a href="https://x.com/Darkfall_x/status/2132939527455219867"><strong>X Thread</strong></a> ·
   <a href="#try-stirps-in-2-minutes"><strong>Try it on Devnet</strong></a> ·
   <a href="#how-a-fair-launch-works"><strong>How it works</strong></a> ·
   <a href="#coingecko-data-at-work"><strong>CoinGecko Data</strong></a> ·
@@ -211,8 +212,8 @@ Both builds are compiled to SBPF v3 and verified against real cloned Raydium CPM
 
 ## Demo Video & Links
 
-- **YouTube Demo (2:19):** `[YOUTUBE_DEMO_LINK]`
-- **X Announcement Thread:** `[X_POST_LINK]`
+- **YouTube Demo (2:19):** [Watch on YouTube](https://youtu.be/1Y9FBflZjZ0) (`https://youtu.be/1Y9FBflZjZ0`)
+- **X Announcement Thread:** [Read on X](https://x.com/Darkfall_x/status/2132939527455219867)
 - **Release APKs:** [**GitHub Release `v0.1.0`**](https://github.com/darkfallX/Stirps/releases/tag/v0.1.0)
 
 **What the demo shows (real on-device Android footage + on-chain devnet txs):**
